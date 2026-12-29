@@ -29,7 +29,7 @@
     + 'ffe4e1 d2b48c ffffe0 98fb98 afeeee 68838b e6e6fa ffffff').split(' ').map((c) => `#${c}`);
   // The browser has no command for "none", and none for a size in points. It is told these, and
   // what it makes of them is put right (see tidy).
-  const NO_FONT = 'Ditto-RS-none';
+  const NO_FONT = 'Stash-none';
   const NO_COLOUR = '#010203';
   const ANY_SIZE = '7';
 

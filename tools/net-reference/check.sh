@@ -1,14 +1,14 @@
 #!/bin/sh
-# Check Ditto-RS's network code against Ditto's own, in both directions.
+# Check Stash's network code against Ditto's own, in both directions.
 #
 #   tools/net-reference/check.sh <Ditto source folder>
 #
 # 1. Builds the harness around Ditto's code (build.sh).
 # 2. Makes the reference files again and compares them with the ones in the repository
 #    (crates/ditto-core/tests/fixtures/net): those are what Ditto's code produces.
-# 3. Runs the tests that hold Ditto-RS to those files (tests/net_reference.rs): it decrypts
+# 3. Runs the tests that hold Stash to those files (tests/net_reference.rs): it decrypts
 #    what Ditto encrypted, and encrypts and sends, byte for byte, what Ditto does.
-# 4. The other direction with fresh random bytes: Ditto-RS writes messages and a whole
+# 4. The other direction with fresh random bytes: Stash writes messages and a whole
 #    connection of its own clips, and Ditto's code reads them (CEncryption::Decrypt, driven
 #    the way RecieveSocket.cpp and Server.cpp drive it).
 # 5. Over a socket on 127.0.0.1: first Ditto's sending side to Ditto's receiving side, to
@@ -42,7 +42,7 @@ echo "the reference files in the repository are what Ditto's code makes"
 (cd "$repo" && cargo test -q -p ditto-core --test net_reference)
 
 rm -rf "$work/rust"
-(cd "$repo" && DITTO_RS_NET_REFERENCE_OUT="$work/rust" cargo test -q -p ditto-core --test net_reference -- --ignored write_messages_for_dittos_code_to_read)
+(cd "$repo" && STASH_NET_REFERENCE_OUT="$work/rust" cargo test -q -p ditto-core --test net_reference -- --ignored write_messages_for_dittos_code_to_read)
 count=0
 tab="$(printf '\t')"
 while IFS="$tab" read -r name password random; do
@@ -51,11 +51,11 @@ while IFS="$tab" read -r name password random; do
     cmp "$work/rust/$name.out" "$fixtures/$name.plain"
     count=$((count + 1))
 done < "$fixtures/messages.txt"
-echo "Ditto's code decrypted the $count messages Ditto-RS encrypted"
+echo "Ditto's code decrypted the $count messages Stash encrypted"
 
 "$harness" session-recv "$work/rust/session_app.rust.stream" LetMeIn > "$work/rust/session_app.received.txt"
 diff "$work/rust/session_app.received.txt" "$work/rust/session_app.rust.expected.txt"
-echo "Ditto's receiving side kept the clips Ditto-RS sent, format for format:"
+echo "Ditto's receiving side kept the clips Stash sent, format for format:"
 cat "$work/rust/session_app.received.txt"
 
 # Ditto to Ditto over a socket. The receiver prints the port it was given first.
@@ -75,8 +75,8 @@ wait "$receiver"
 grep -q '^kept 2$' "$work/socket.received.txt"
 echo "Ditto's sending side reached Ditto's receiving side over 127.0.0.1"
 
-(cd "$repo" && DITTO_RS_NET_REFERENCE_HARNESS="$harness" cargo test -q -p ditto-rs --bin ditto-rs -- --ignored clips_cross_between_this_app_and_dittos_own_socket_code)
+(cd "$repo" && STASH_NET_REFERENCE_HARNESS="$harness" cargo test -q -p stash --bin stash -- --ignored clips_cross_between_this_app_and_dittos_own_socket_code)
 echo "the app and Ditto's socket code exchanged clips over 127.0.0.1, both ways"
 
-(cd "$repo" && DITTO_RS_NET_REFERENCE_HARNESS="$harness" cargo test -q -p ditto-rs --bin ditto-rs -- --ignored files_cross_between_this_app_and_dittos_own_file_code)
+(cd "$repo" && STASH_NET_REFERENCE_HARNESS="$harness" cargo test -q -p stash --bin stash -- --ignored files_cross_between_this_app_and_dittos_own_file_code)
 echo "the app and Ditto's file code copied files over 127.0.0.1, both ways"

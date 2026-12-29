@@ -1,4 +1,4 @@
-//! Platform-independent core of Ditto-RS, a cross-platform re-creation of the
+//! Platform-independent core of Stash, a cross-platform re-creation of the
 //! [Ditto](https://github.com/sabrogden/Ditto) clipboard manager.
 //!
 //! * [`model`]: a captured clip ([`ClipContent`]) and the summaries shown in the UI.

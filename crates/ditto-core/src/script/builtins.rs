@@ -129,7 +129,7 @@ pub(crate) fn number_kind(type_name: &str) -> Option<NumKind> {
     NumKind::from_type_name(type_name)
 }
 
-/// Functions ChaiScript has and Ditto-RS scripts do not, and why.
+/// Functions ChaiScript has and Stash scripts do not, and why.
 fn unsupported(name: &str) -> Option<String> {
     let why = match name {
         "eval" | "eval_file" | "use" | "load_module" | "parse" => "a script cannot load or run other code",
@@ -143,11 +143,11 @@ fn unsupported(name: &str) -> Option<String> {
         | "copy_var_attrs" | "get_var_attr" => "objects and classes are not available",
         "retro" => "use reverse(...) to go through something backwards",
         "version" | "version_major" | "version_minor" | "version_patch" | "compiler_version" | "compiler_name" | "compiler_id" | "debug_build" => {
-            "there is no ChaiScript library behind a Ditto-RS script to describe"
+            "there is no ChaiScript library behind a Stash script to describe"
         }
         _ => return None,
     };
-    Some(format!("'{name}' is part of ChaiScript but not of Ditto-RS scripts: {why}"))
+    Some(format!("'{name}' is part of ChaiScript but not of Stash scripts: {why}"))
 }
 
 /// Items to go through one by one: a snapshot, so that a script may change the container

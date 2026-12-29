@@ -107,7 +107,7 @@ pub fn init(app: &AppHandle) {
 /// follows the language by itself: compare.js.)
 fn retitle(app: &AppHandle) {
     if let Some(window) = app.get_webview_window(WINDOW) {
-        let _ = window.set_title(crate::i18n::translator(app).t("Ditto-RS Compare"));
+        let _ = window.set_title(crate::i18n::translator(app).t("Stash Compare"));
     }
 }
 
@@ -194,7 +194,7 @@ fn open_window(app: &AppHandle) -> CmdResult<()> {
     let screen = app.primary_monitor().ok().flatten().as_ref().map(popup::screen_of).map(|(w, h)| (w, h - 40.0));
     let (layout, (width, height), (min_width, min_height)) = Layout::new(zoom, screen);
     let window = crate::web_view::window(app, WINDOW, WebviewUrl::App("compare.html".into()))
-        .title(crate::i18n::translator(app).t("Ditto-RS Compare"))
+        .title(crate::i18n::translator(app).t("Stash Compare"))
         .inner_size(width, height)
         .min_inner_size(min_width, min_height)
         .center()

@@ -8,7 +8,7 @@ use ditto_core::ditto_import::{self, ImportOptions, ImportReport};
 use ditto_core::model::{ClipContent, ClipKind, ClipSummary, Group, png_dimensions};
 use ditto_core::search::{CompiledSearch, SearchMode, SearchScopes, SearchSpec};
 use ditto_core::settings::Settings;
-use ditto_core::store::{AddOptions, DuplicatePolicy, ListPage, ListQuery, ListScope, OrderOp, Stats, StickyOp};
+use ditto_core::store::{AddOptions, ClipFilter, DuplicatePolicy, ListPage, ListQuery, ListScope, OrderOp, Stats, StickyOp};
 use ditto_core::TextTransform;
 use ditto_platform::input;
 use serde::{Deserialize, Serialize};
@@ -41,13 +41,15 @@ pub struct ListRequest {
     pub scopes: Option<SearchScopes>,
     /// Ditto "Show Starred Clips": those that are never auto deleted, of every group.
     pub starred: bool,
+    /// The button under the search box that is pressed.
+    pub filter: ClipFilter,
     pub offset: usize,
     pub limit: usize,
 }
 
 impl Default for ListRequest {
     fn default() -> Self {
-        Self { scope: ListScope::Main, query: String::new(), mode: None, scopes: None, starred: false, offset: 0, limit: 100 }
+        Self { scope: ListScope::Main, query: String::new(), mode: None, scopes: None, starred: false, filter: ClipFilter::All, offset: 0, limit: 100 }
     }
 }
 
@@ -84,13 +86,14 @@ pub fn list_clips(app: AppHandle, request: ListRequest) -> CmdResult<ListRespons
         include_grouped: settings.show_grouped_in_main,
         search: search.as_ref(),
         starred: request.starred,
+        filter: request.filter,
         offset: request.offset,
         limit: request.limit.clamp(1, 1000),
     };
     let store = st.store();
     let page = store.list(&query).map_err(err)?;
     let groups = match &search {
-        Some(search) if !page.has_more && !request.starred => {
+        Some(search) if !page.has_more && !request.starred && request.filter == ClipFilter::All => {
             let within = match request.scope {
                 ListScope::Main => None,
                 ListScope::Group(id) => Some(id),
@@ -497,7 +500,7 @@ pub fn apply_autostart(app: &AppHandle, enabled: bool) -> Result<(), String> {
     Ok(())
 }
 
-/// What becomes of the system's entry that starts Ditto-RS at login: it is written (`Some(true)`),
+/// What becomes of the system's entry that starts Stash at login: it is written (`Some(true)`),
 /// removed (`Some(false)`) or left. One of the same name may be another copy's, so a portable copy
 /// writes its own place each time, as Ditto does with "OK" (`SetRunOnStartUp`).
 fn autostart_change(wanted: bool, there: bool, portable: bool) -> Option<bool> {
@@ -656,7 +659,7 @@ pub fn import_ditto_with_dialog(app: &AppHandle) {
         ),
         Err(e) => tr.t_with("Import failed: {error}", &[("error", &e)]),
     };
-    app.dialog().message(message).title("Ditto-RS").kind(MessageDialogKind::Info).show(|_| {});
+    app.dialog().message(message).title("Stash").kind(MessageDialogKind::Info).show(|_| {});
 }
 
 /// Ditto "Save To File" / "Export Clip(s) to Text/Image File(s)".

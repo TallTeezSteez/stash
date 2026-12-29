@@ -1,13 +1,13 @@
 [package]
-name = "ditto-rs"
-description = "Ditto-RS: a cross-platform clipboard manager re-creating Ditto"
+name = "stash"
+description = "Stash: a cross-platform clipboard manager re-creating Ditto"
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
 authors.workspace = true
 license.workspace = true
 repository.workspace = true
-default-run = "ditto-rs"
+default-run = "stash"
 
 [build-dependencies]
 tauri-build = { version = "2.7", features = [] }

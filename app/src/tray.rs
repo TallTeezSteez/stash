@@ -172,7 +172,7 @@ pub fn create(app: &AppHandle) -> tauri::Result<()> {
 static SHOWN_FOR: AtomicU64 = AtomicU64::new(0);
 
 /// Show the icon for 40 seconds although "Display icon in system tray" is off, at start and when
-/// Ditto-RS is started again (Ditto: HIDE_ICON_TIMER, CMainFrame::OnShowTrayIcon). With the option
+/// Stash is started again (Ditto: HIDE_ICON_TIMER, CMainFrame::OnShowTrayIcon). With the option
 /// on it is there anyway.
 pub fn show_for_a_while(app: &AppHandle) {
     if let Some(tray) = app.tray_by_id(TRAY_ID) {
@@ -200,7 +200,7 @@ fn follow_settings(app: &AppHandle) {
 }
 
 fn tooltip(tr: &Translator, paused: bool) -> String {
-    if paused { format!("Ditto-RS {}", tr.t(DISCONNECTED)) } else { "Ditto-RS".into() }
+    if paused { format!("Stash {}", tr.t(DISCONNECTED)) } else { "Stash".into() }
 }
 
 fn connect_label(paused: bool) -> &'static str {
@@ -362,8 +362,8 @@ mod tests {
         assert_eq!(look(true, false), Look::NoDatabase);
         assert_eq!(look(true, true), Look::NoDatabase);
         let english = Translator::new("en");
-        assert_eq!(tooltip(&english, false), "Ditto-RS");
-        assert_eq!(tooltip(&english, true), "Ditto-RS [Disconnected]");
+        assert_eq!(tooltip(&english, false), "Stash");
+        assert_eq!(tooltip(&english, true), "Stash [Disconnected]");
         assert_eq!((connect_label(false), connect_label(true)), ("Disconnect from Clipboard", "Connect to Clipboard"));
         // Pictures of their own, each one a PNG.
         let all: Vec<&[u8]> = [Look::Connected, Look::Disconnected, Look::NoDatabase].into_iter().flat_map(|look| <[&[u8]; 2]>::from(pictures(look))).collect();

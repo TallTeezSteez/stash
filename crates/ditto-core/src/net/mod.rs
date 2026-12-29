@@ -1,5 +1,5 @@
 //! Sending clips to other computers and receiving them ("Send To" / Friends), in Ditto's own
-//! network protocol, so that Ditto-RS and Ditto understand each other.
+//! network protocol, so that Stash and Ditto understand each other.
 //!
 //! Nothing in here opens a socket: the app does that (`app/src/network.rs`) and hands this
 //! module anything that reads and writes bytes.

@@ -32,7 +32,7 @@ pub struct ViewerSettings {
     // ---- editing clips -----------------------------------------------------------------------
     /// "Update clip description on save?" (Ditto `UpdateDescWhenSaving` = TRUE).
     pub update_description: bool,
-    /// The program that text is edited with; none: the editor of Ditto-RS (Ditto `TextEditorPath`).
+    /// The program that text is edited with; none: the editor of Stash (Ditto `TextEditorPath`).
     pub text_editor: String,
     /// The same for formatted text (Ditto `RTFEditorPath`).
     pub rtf_editor: String,

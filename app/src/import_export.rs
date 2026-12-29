@@ -310,7 +310,7 @@ fn for_the_window(app: &AppHandle, outcome: Outcome) -> Option<Outcome> {
 
 fn message_box(app: &AppHandle, outcome: &Outcome) {
     let kind = if outcome.error { MessageDialogKind::Error } else { MessageDialogKind::Info };
-    app.dialog().message(&outcome.text).title("Ditto-RS").kind(kind).show(|_| {});
+    app.dialog().message(&outcome.text).title("Stash").kind(kind).show(|_| {});
 }
 
 #[cfg(test)]

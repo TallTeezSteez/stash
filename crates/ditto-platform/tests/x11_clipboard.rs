@@ -4,7 +4,7 @@
 //! is a display of their own, and only when they are asked for:
 //!
 //! ```sh
-//! DITTO_RS_X11_TESTS=1 xvfb-run -a cargo test -p ditto-platform --test x11_clipboard -- --ignored --test-threads=1
+//! STASH_X11_TESTS=1 xvfb-run -a cargo test -p ditto-platform --test x11_clipboard -- --ignored --test-threads=1
 //! ```
 #![cfg(not(any(target_os = "macos", target_os = "windows")))]
 
@@ -34,7 +34,7 @@ struct Program {
 
 impl Program {
     fn start() -> Program {
-        assert_eq!(std::env::var("DITTO_RS_X11_TESTS").as_deref(), Ok("1"), "only on a display of its own: see the top of this file");
+        assert_eq!(std::env::var("STASH_X11_TESTS").as_deref(), Ok("1"), "only on a display of its own: see the top of this file");
         let (conn, screen) = x11rb::connect(None).expect("the X server takes another connection");
         let root = conn.setup().roots[screen].root;
         let window = conn.generate_id().unwrap();

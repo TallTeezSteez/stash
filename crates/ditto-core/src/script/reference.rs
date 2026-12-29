@@ -50,7 +50,7 @@ const CLIP: [Entry; 17] = [
         mark("Replaces every match in the text. $1 to $99 stand for the groups in brackets, $& for the whole match. If anything changed, the clip becomes the new text alone."),
     ),
     entry("clip.GetActiveApp()", mark("The app the copy was made in, in lower case: chrome.exe, safari, firefox. Empty in a paste script.")),
-    entry("clip.GetActiveAppTitle()", mark("The title of that app's window, where the system lets Ditto-RS read it. Empty in a paste script.")),
+    entry("clip.GetActiveAppTitle()", mark("The title of that app's window, where the system lets Stash read it. Empty in a paste script.")),
     entry("clip.FormatExists(\"format\")", mark("1 when the clip has the format, otherwise 0.")),
     entry("clip.RemoveFormat(\"format\")", mark("Removes the format from the clip. 1 when it was there.")),
     entry("clip.GetClipSize(\"format\")", mark("The size of the format in bytes, 0 when the clip does not have it.")),
@@ -76,7 +76,7 @@ const FORMATS: [Entry; 7] = [
     entry("\"HTML Format\"", mark("The text with its web formatting.")),
     entry("\"Rich Text Format\"", mark("The text with its word processor formatting.")),
     entry("\"CF_DIB\"", mark("A picture. Its size is that of the uncompressed picture, as in Ditto.")),
-    entry("\"PNG\"", mark("The same picture, as the PNG file Ditto-RS keeps.")),
+    entry("\"PNG\"", mark("The same picture, as the PNG file Stash keeps.")),
     entry("\"CF_HDROP\"", mark("A list of copied files.")),
 ];
 

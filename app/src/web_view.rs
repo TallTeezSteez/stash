@@ -38,7 +38,7 @@ mod tests {
     #[test]
     fn a_portable_copy_keeps_the_web_views_data_beside_the_program() {
         let dir = tempfile::tempdir().unwrap();
-        let data = dir.path().join("Ditto-RS Data");
+        let data = dir.path().join("Stash Data");
         let paths = |portable| Paths { db: data.join("history.db"), settings: data.join("settings.json"), data_dir: data.clone(), portable };
         assert_eq!(data_folder(&paths(false)), None, "Tauri's own place, as before");
         let portable = data_folder(&paths(true));

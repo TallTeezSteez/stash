@@ -170,7 +170,7 @@ class ComparingEnglish(unittest.TestCase):
         self.assertIsNone(fit("Clips", "clips"))
         self.assertIsNone(fit("days", "Days"))
         # Different words are different, however close.
-        for ours, theirs in [("New Group From Selection", "New Group Selection"), ("Delete", "Delete Entry"), ("Group", "Groups"), ("Exit Ditto-RS", "Exit"), ("Paste", "Pastes"),
+        for ours, theirs in [("New Group From Selection", "New Group Selection"), ("Delete", "Delete Entry"), ("Group", "Groups"), ("Exit Stash", "Exit"), ("Paste", "Pastes"),
                              ("Show thumbnails for images", "Show Thumbnails"), ("Fish & chips", "Fish chips"), ("Unable to do it.\tDAO", "Unable to do it. DAO x")]:
             self.assertIsNone(fit(ours, theirs), (ours, theirs))
         # Only Ditto's side is undecorated: an & in our own text is an ampersand.

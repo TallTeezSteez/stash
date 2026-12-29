@@ -160,6 +160,43 @@ pub enum ListScope {
     Group(i64),
 }
 
+/// Which kind of clips a list shows (the buttons under the search box).
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum ClipFilter {
+    #[default]
+    All,
+    /// Text that is not just a link.
+    Text,
+    /// Text that is one web address and nothing else.
+    Links,
+    Images,
+    Files,
+    /// Sticky in the list that is shown.
+    Pinned,
+}
+
+impl ClipFilter {
+    /// The condition on `clips c`, if there is one.
+    fn condition(self, scope: ListScope) -> Option<String> {
+        // As `isLink` of ui/popup.js has it: http://, https:// or www., with no space in it.
+        const TRIMMED: &str = "LOWER(TRIM(c.description, char(9, 10, 13, 32)))";
+        let link = format!(
+            "(c.kind = 'text' AND ({TRIMMED} GLOB 'http://?*' OR {TRIMMED} GLOB 'https://?*' OR {TRIMMED} GLOB 'www.?*') \
+             AND {TRIMMED} NOT GLOB '*[' || char(9, 10, 13, 32) || ']*')"
+        );
+        Some(match self {
+            ClipFilter::All => return None,
+            ClipFilter::Text => format!("c.kind IN ('text', 'other') AND NOT {link}"),
+            ClipFilter::Links => link,
+            ClipFilter::Images => "c.kind = 'image'".into(),
+            ClipFilter::Files => "c.kind = 'files'".into(),
+            ClipFilter::Pinned if matches!(scope, ListScope::Group(_)) => "c.group_sticky_order IS NOT NULL".into(),
+            ClipFilter::Pinned => "c.sticky_order IS NOT NULL".into(),
+        })
+    }
+}
+
 #[derive(Debug, Clone, Copy, Default)]
 pub struct ListQuery<'a> {
     pub scope: ListScope,
@@ -171,6 +208,7 @@ pub struct ListQuery<'a> {
     /// The starred clips, those that are never deleted automatically, of every group and whichever
     /// list is open (Ditto: `m_bShowStarredClips`).
     pub starred: bool,
+    pub filter: ClipFilter,
 }
 
 #[derive(Debug, Clone, Serialize)]
@@ -397,19 +435,30 @@ impl Store {
         }
         sql.push_str(" FROM clips c");
         let mut args: Vec<Value> = Vec::new();
-        match q.scope {
-            _ if q.starred => sql.push_str(" WHERE c.never_auto_delete <> 0 ORDER BY c.sticky_order DESC, c.clip_order DESC"),
+        // The starred clips are those of every group, in the order of the main list.
+        let scope = if q.starred { ListScope::Main } else { q.scope };
+        let mut conditions: Vec<String> = Vec::new();
+        let order = match scope {
             ListScope::Main => {
-                if !q.include_grouped {
-                    sql.push_str(" WHERE c.group_id IS NULL");
+                if q.starred {
+                    conditions.push("c.never_auto_delete <> 0".into());
+                } else if !q.include_grouped {
+                    conditions.push("c.group_id IS NULL".into());
                 }
-                sql.push_str(" ORDER BY c.sticky_order DESC, c.clip_order DESC");
+                " ORDER BY c.sticky_order DESC, c.clip_order DESC"
             }
             ListScope::Group(g) => {
-                sql.push_str(" WHERE c.group_id = ? ORDER BY c.group_sticky_order DESC, c.group_order DESC");
+                conditions.push("c.group_id = ?".into());
                 args.push(Value::Integer(g));
+                " ORDER BY c.group_sticky_order DESC, c.group_order DESC"
             }
+        };
+        conditions.extend(q.filter.condition(scope));
+        if !conditions.is_empty() {
+            sql.push_str(" WHERE ");
+            sql.push_str(&conditions.join(" AND "));
         }
+        sql.push_str(order);
 
         let Some(search) = q.search else {
             sql.push_str(" LIMIT ? OFFSET ?");
@@ -1007,6 +1056,30 @@ mod tests {
             .iter()
             .map(|c| c.id)
             .collect()
+    }
+
+    #[test]
+    fn a_list_of_one_kind_of_clips() {
+        let mut s = store();
+        for text in ["plain", " https://example.com/a?b=c \n", "HTTP://EXAMPLE.COM", "www.example.com", "see https://example.com", "https://a b", "https://", "https://a\nhttps://b"] {
+            add(&mut s, text);
+        }
+        s.add_clip(&ClipContent::from_files(&["/tmp/https://x".into()]), &AddOptions::default()).unwrap();
+        let of = |s: &Store, filter| texts(s, &ListQuery { include_grouped: true, limit: 100, filter, ..Default::default() });
+        assert_eq!(of(&s, ClipFilter::Links).iter().map(|t| t.trim()).collect::<Vec<_>>(), ["www.example.com", "HTTP://EXAMPLE.COM", "https://example.com/a?b=c"]);
+        assert_eq!(of(&s, ClipFilter::Text), ["https://a\nhttps://b", "https://", "https://a b", "see https://example.com", "plain"]);
+        assert_eq!((of(&s, ClipFilter::Files).len(), of(&s, ClipFilter::Images).len(), of(&s, ClipFilter::All).len()), (1, 0, 9));
+
+        // It goes together with a search, a group, and pages.
+        let spec = SearchSpec { query: "example".into(), mode: SearchMode::Contains, scopes: SearchScopes::default(), regex_case_sensitive: false };
+        let search = CompiledSearch::compile(&spec).unwrap();
+        let query = ListQuery { include_grouped: true, filter: ClipFilter::Text, search: search.as_ref(), limit: 100, ..Default::default() };
+        assert_eq!(texts(&s, &query), ["see https://example.com"]);
+        let page = s.list(&ListQuery { include_grouped: true, filter: ClipFilter::Links, offset: 1, limit: 1, ..Default::default() }).unwrap();
+        assert_eq!((page.items[0].description.as_str(), page.has_more), ("HTTP://EXAMPLE.COM", true));
+        let pinned = main_ids(&s)[3];
+        s.set_sticky(pinned, StickyOp::Top, ListScope::Main).unwrap();
+        assert_eq!(s.list(&ListQuery { filter: ClipFilter::Pinned, limit: 9, ..Default::default() }).unwrap().items.iter().map(|c| c.id).collect::<Vec<_>>(), [pinned]);
     }
 
     fn texts(s: &Store, q: &ListQuery<'_>) -> Vec<String> {

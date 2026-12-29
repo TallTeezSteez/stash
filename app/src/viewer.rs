@@ -141,7 +141,7 @@ fn open(app: &AppHandle, content: &Place) -> CmdResult<()> {
     let scale = monitor.scale_factor();
     let area = place(&settings.viewer, at, content, scale * zoom, area_of(&monitor));
     let built = crate::web_view::window(app, WINDOW, WebviewUrl::App("viewer.html".into()))
-        .title("Ditto-RS")
+        .title("Stash")
         .position(area.x / scale, area.y / scale)
         .inner_size(area.w / scale, area.h / scale)
         .decorations(false)

@@ -79,7 +79,7 @@ test('the entries are in the menus Ditto has them in', () => {
   const menuOf = (name, next) => popup.slice(popup.indexOf(`function ${name}(`), popup.indexOf(`function ${next}(`));
   const clipMenu = menuOf('clipMenuItems', 'quickProperty');
   assert.match(clipMenu, /D\.importExport\.menu\(selectedIds\(\), keys\)/);
-  // The last submenu, as in Ditto; what Ditto-RS had stays.
+  // The last submenu, as in Ditto; what Stash had stays.
   assert.ok(clipMenu.indexOf("t('Properties…')") < clipMenu.indexOf('D.importExport.menu'));
   assert.match(clipMenu, /t\('Save To File…'\)/);
   // "Import Clip(s)" stands above "New Clip".
@@ -91,6 +91,6 @@ test('the entries are in the menus Ditto has them in', () => {
   const page = file('ui/index.html');
   assert.ok(page.indexOf('src="i18n.js"') < page.indexOf('src="import_export.js"') && page.indexOf('src="import_export.js"') < page.indexOf('src="popup.js"'));
   assert.ok(page.includes('src="import_export.js"'));
-  const demo = file('site/demo/mock.js');
+  const demo = file('tools/preview/mock.js');
   for (const command of ['import_clips', 'export_clips']) assert.ok(demo.includes(`${command}: `), command);
 });

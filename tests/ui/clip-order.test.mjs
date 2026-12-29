@@ -23,7 +23,7 @@ async function options({ advanced = { show_tray_icon: true }, program = {} } = {
   };
   const answers = {
     get_settings: () => JSON.parse(JSON.stringify(settings)),
-    app_info: () => ({ os: 'windows', version: '1', data_dir: 'C:\\Users\\me\\AppData\\Roaming\\Ditto-RS', db_path: 'C:\\Users\\me\\AppData\\Roaming\\Ditto-RS\\history.db', database_problem: null, hotkey_problems: [], portable: false, can_paste: true, zoom_supported: true }),
+    app_info: () => ({ os: 'windows', version: '1', data_dir: 'C:\\Users\\me\\AppData\\Roaming\\Stash', db_path: 'C:\\Users\\me\\AppData\\Roaming\\Stash\\history.db', database_problem: null, hotkey_problems: [], portable: false, can_paste: true, zoom_supported: true }),
     stats: () => ({ clips: 7, groups: 3, data_bytes: 1, db_bytes: 1, total_copies: 1, total_pastes: 1, since: 1, oldest_clip: 1 }),
     database_look: ({ path }) => ({ path, found: 'history', current: true, can_copy: true }),
     list_groups: () => GROUPS,

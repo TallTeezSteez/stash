@@ -280,7 +280,7 @@
             return;
           }
           if (typeof name !== 'string' || !name) {
-            fail(t('This version of Ditto-RS cannot save other formats.'), field);
+            fail(t('This version of Stash cannot save other formats.'), field);
             return;
           }
           chosen = [name];

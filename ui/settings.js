@@ -278,9 +278,9 @@
     const imageText = check('read_image_text', t('Read the text in images so search can find them'), t('Screenshots and other image clips are read on this computer. Nothing is sent anywhere.'));
     imageText.append(imageTextStatus());
     return [
-      header(t('General'), t('What Ditto-RS saves and for how long.')),
+      header(t('General'), t('What Stash saves and for how long.')),
       // "Show startup tooltip message" is the Advanced option of Ditto's that the menus call "Show Startup Message".
-      section(null, languagePicker(), check('start_on_login', t('Start Ditto-RS when you log in')), ...advanced(() => [check('advanced.show_tray_icon', t('Display Icon in System Tray'))]), ...(draft.shell ? [check('shell.show_startup_message', t('Show startup tooltip message'))] : [])),
+      section(null, languagePicker(), check('start_on_login', t('Start Stash when you log in')), ...advanced(() => [check('advanced.show_tray_icon', t('Display Icon in System Tray'))]), ...(draft.shell ? [check('shell.show_startup_message', t('Show startup tooltip message'))] : [])),
       section(
         t('History'),
         checkNumber('limit_entries', t('Maximum number of saved copies'), 'max_entries', { min: 1, max: 1000000 }),
@@ -322,12 +322,12 @@
       header(t('Keyboard'), t('Global hot keys work in every app. Click a field and press the combination; Backspace clears it.')),
       section(
         t('Global hot keys'),
-        hotkey('hotkey_activate', t('Open Ditto-RS')),
+        hotkey('hotkey_activate', t('Open Stash')),
         ...hot.activate,
         hotkey('hotkey_text_only_paste', t('Paste clipboard as plain text')),
         ...hot.save,
         ...advanced(() => [check('advanced.hide_on_hotkey_if_visible', t('Hide the window on the hot key if it is visible'))]),
-        check('hotkey_again_moves_selection', t('Pressing "Open Ditto-RS" again with its modifiers still held moves the selection down. Letting go of them pastes.')),
+        check('hotkey_again_moves_selection', t('Pressing "Open Stash" again with its modifiers still held moves the selection down. Letting go of them pastes.')),
         check('move_to_top_on_paste', t('Move clips to the top of the list on paste')),
         more.order(),
       ),
@@ -342,7 +342,7 @@
       ...D.shortcutOptions.sections({ saved, draft, changed, section, number }),
       more.keystrokes(),
       info && info.os === 'linux'
-        ? section(null, el('p', 'hint', t('Wayland does not let apps register global hot keys. Bind “ditto-rs --show” to a shortcut in your desktop keyboard settings instead.')))
+        ? section(null, el('p', 'hint', t('Wayland does not let apps register global hot keys. Bind “stash --show” to a shortcut in your desktop keyboard settings instead.')))
         : null,
     ];
   }
@@ -480,14 +480,15 @@
     if (problems) info.hotkey_problems.forEach((p) => problems.append(el('li', null, D.prettyProblem(p))));
     const credit = el('p');
     // One sentence with the name in it: the translation says where the name goes.
-    const [before, after] = t('Ditto-RS is an independent, cross-platform re-creation of {ditto} (github.com/sabrogden/Ditto), the Windows clipboard manager by Scott Brogden and contributors, licensed under the GPL-3.0. It is written in Rust with Tauri.').split('{ditto}');
+    const [before, after] = t('Stash is an independent, cross-platform re-creation of {ditto} (github.com/sabrogden/Ditto), the Windows clipboard manager by Scott Brogden and contributors, licensed under the GPL-3.0. It is written in Rust with Tauri.').split('{ditto}');
     credit.append(before, el('strong', null, 'Ditto'), after || '');
     return [
       header(t('About'), null),
       section(
         null,
-        el('p', null, `Ditto-RS ${info.version} - ${info.os}`),
+        el('p', null, `Stash ${info.version} - ${info.os}`),
         credit,
+        el('p', null, 'Stash is built on Ditto-RS (github.com/krynv/ditto-rs).'),
         perm.childNodes.length ? perm : null,
         problems ? el('p', 'hint', t('Hot keys that could not be registered:')) : null,
         problems,
@@ -535,7 +536,7 @@
     const logo = el('img');
     logo.src = 'icon.png';
     logo.alt = '';
-    brand.append(logo, 'Ditto-RS');
+    brand.append(logo, 'Stash');
     nav.append(brand);
     for (const [id, title] of PAGES) {
       const b = el('button', null, t(title));

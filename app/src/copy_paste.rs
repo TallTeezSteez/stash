@@ -151,10 +151,10 @@ pub fn let_it_be_pasted() {
     std::thread::sleep(LET_IT_BE_PASTED);
 }
 
-/// What Ditto-RS is called among the programs that copies are made in.
+/// What Stash is called among the programs that copies are made in.
 pub fn own_name() -> String {
     let program = std::env::current_exe().ok().and_then(|path| Some(path.file_name()?.to_string_lossy().into_owned()));
-    program.filter(|_| !cfg!(target_os = "macos")).unwrap_or_else(|| "Ditto-RS".into())
+    program.filter(|_| !cfg!(target_os = "macos")).unwrap_or_else(|| "Stash".into())
 }
 
 // ---- keystrokes ------------------------------------------------------------------------------------

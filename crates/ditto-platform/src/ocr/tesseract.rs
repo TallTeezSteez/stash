@@ -1,5 +1,5 @@
 //! Linux and the BSDs: the `tesseract` command, when it is installed. It is run as a program
-//! instead of linked as a library so Ditto-RS works without it.
+//! instead of linked as a library so Stash works without it.
 #![cfg_attr(not(all(unix, not(target_os = "macos"))), allow(dead_code))]
 
 use ditto_core::i18n::mark;

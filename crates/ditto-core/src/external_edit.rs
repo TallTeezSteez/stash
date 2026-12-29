@@ -63,7 +63,7 @@ pub fn kind_of(content: Option<&ClipContent>, text_only: bool) -> Option<Kind> {
 /// What a clip is edited with.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Editor<'a> {
-    /// The editor of Ditto-RS.
+    /// The editor of Stash.
     Own,
     /// The program the system has for such a file.
     System,
@@ -320,7 +320,7 @@ mod tests {
         assert_eq!(kind_of(Some(&html), false), None);
         assert_eq!(kind_of(None, true), Some(Text), "a new clip");
 
-        // Without a program text is for the editor of Ditto-RS, and a picture for the system's.
+        // Without a program text is for the editor of Stash, and a picture for the system's.
         let mut s = ViewerSettings::default();
         assert_eq!([Text, Rtf, Picture].map(|k| editor_for(k, &s)), [Editor::Own, Editor::Own, Editor::System]);
         s.text_editor = " /usr/bin/vim ".into();

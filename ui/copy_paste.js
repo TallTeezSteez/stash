@@ -110,7 +110,7 @@
       });
       details.append(
         summary,
-        el('p', 'hint', t('If copied text matches this regular expression then the clip will not be saved to Ditto-RS')),
+        el('p', 'hint', t('If copied text matches this regular expression then the clip will not be saved to Stash')),
         el('p', 'hint', t('Process making the copy first must match this before the Regex will be applied (empty or * for all processes) (separate multiples by ;)')),
         grid,
       );

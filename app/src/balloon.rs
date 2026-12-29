@@ -103,7 +103,7 @@ fn make(app: &AppHandle) -> tauri::Result<WebviewWindow> {
     *lock(&balloons.since) = None;
     let zoom = popup::zoom_factor(&state(app).settings());
     let builder = crate::web_view::window(app, WINDOW, WebviewUrl::App("balloon.html".into()))
-        .title("Ditto-RS")
+        .title("Stash")
         .inner_size(WIDTH * zoom, HEIGHT * zoom)
         .decorations(false)
         .resizable(false)

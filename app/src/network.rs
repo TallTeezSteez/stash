@@ -860,7 +860,7 @@ impl Node {
             return Err(tr.t(NO_PASSWORD).into());
         }
         parse_address(address, net.port).map_err(|why| why.translated(&tr))?;
-        let Some(node) = self.me.upgrade() else { return Err(tr.t("Ditto-RS is closing.").into()) };
+        let Some(node) = self.me.upgrade() else { return Err(tr.t("Stash is closing.").into()) };
         if self.manual_sends.fetch_add(1, Ordering::SeqCst) >= MAX_MANUAL_SENDS {
             self.manual_sends.fetch_sub(1, Ordering::SeqCst);
             return Err(tr.t("Earlier clips are still being sent. Try again in a moment.").into());
@@ -1136,7 +1136,7 @@ pub fn init(app: &AppHandle) {
 }
 
 pub fn node(app: &AppHandle) -> Result<Arc<Node>, String> {
-    app.try_state::<Network>().map(|n| Arc::clone(&n.0)).ok_or_else(|| crate::i18n::translator(app).t("The network side of Ditto-RS is not running.").to_string())
+    app.try_state::<Network>().map(|n| Arc::clone(&n.0)).ok_or_else(|| crate::i18n::translator(app).t("The network side of Stash is not running.").to_string())
 }
 
 /// For the Friends page: this computer's name and addresses, and whether it is listening.

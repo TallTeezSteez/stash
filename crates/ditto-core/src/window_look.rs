@@ -6,7 +6,7 @@
 //! without a window: how far it is seen through, where it belongs on the screen, what is left of
 //! it when it is rolled up.
 //!
-//! Most defaults are Ditto's. Where Ditto's would change how Ditto-RS has always looked, the
+//! Most defaults are Ditto's. Where Ditto's would change how Stash has always looked, the
 //! default is what it looked like: the caption is at the top, the numbers of the first ten clips are
 //! 11 pixels high and the scroll bar is there all the time.
 
@@ -76,7 +76,7 @@ pub struct WindowSettings {
     pub font_bold: bool,
     pub font_italic: bool,
     /// Popup position "At Caret", which is Ditto's default. It goes before `popup_position`, which
-    /// an older version of Ditto-RS keeps to.
+    /// an older version of Stash keeps to.
     pub at_caret: bool,
     /// "Center window below cursor or caret" (Ditto `CenterWindowBelowCursorOrCaret` = FALSE).
     pub centre_below: bool,

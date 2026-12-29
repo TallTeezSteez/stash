@@ -15,7 +15,7 @@ use ditto_core::text::strip_cf_html_header;
 
 use crate::{PlatformError, Result, clipboard_context, custom_formats};
 
-/// Extra format added to everything Ditto-RS puts on the clipboard so that its own watcher
+/// Extra format added to everything Stash puts on the clipboard so that its own watcher
 /// can ignore the change (Ditto adds its private ignore format for the same reason).
 pub const SELF_MARKER: &str = "org.dittors.self";
 
@@ -49,7 +49,7 @@ pub struct ReadOptions {
     /// 0 = unlimited.
     pub max_bytes: u64,
     pub respect_privacy_markers: bool,
-    /// Also read what Ditto-RS itself put on the clipboard (normally reported as `OwnWrite`).
+    /// Also read what Stash itself put on the clipboard (normally reported as `OwnWrite`).
     pub include_own_writes: bool,
     /// Read the picture of a copy that has text too (Ditto: not from the programs of
     /// `IgnoreAnnoyingCFDIB`).
@@ -91,7 +91,7 @@ impl ReadOptions {
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum ReadOutcome {
     Content(ClipContent),
-    /// Put there by Ditto-RS itself.
+    /// Put there by Stash itself.
     OwnWrite,
     /// Marked as secret/transient by the app that copied it.
     Concealed,
@@ -284,7 +284,7 @@ fn content_items(content: &ClipContent) -> Vec<ClipboardContent> {
 const HISTORY_MARKERS: &[&str] = &["CanIncludeInClipboardHistory", "CanUploadToCloudClipboard"];
 
 /// What is read when the clipboard is remembered: every format we can read, whatever the
-/// "Supported types" options say and however large, including what Ditto-RS put there itself
+/// "Supported types" options say and however large, including what Stash put there itself
 /// and what its app marked as private. It is only held in memory, to be put back.
 fn save_options() -> ReadOptions {
     ReadOptions {
@@ -363,7 +363,7 @@ fn whole_items(content: &ClipContent, markers: &[ClipFormat], image_as_png_forma
 }
 
 /// Put a remembered clipboard back (Ditto: `CClipboardSaveRestore::Restore`). Like everything
-/// Ditto-RS writes it carries [`SELF_MARKER`], so it is not saved as a new clip, and what was
+/// Stash writes it carries [`SELF_MARKER`], so it is not saved as a new clip, and what was
 /// marked as private keeps its markers. A clipboard that was empty is left with nothing but
 /// our marker on it, as Ditto leaves nothing but its ignore format.
 pub fn restore(saved: &SavedClipboard) -> Result<()> {
@@ -387,7 +387,7 @@ pub fn write_whole(content: &ClipContent) -> Result<()> {
     custom_formats::set(|| whole_items(content, &[], true), content)
 }
 
-/// A clip with every format it has, and nothing that says it comes from Ditto-RS.
+/// A clip with every format it has, and nothing that says it comes from Stash.
 fn copy_items(content: &ClipContent, image_as_png_format: bool) -> Vec<ClipboardContent> {
     let mut items = whole_items(content, &[], needs_png_format(content, image_as_png_format));
     items.retain(|item| !matches!(item, ClipboardContent::Other(name, _) if name == SELF_MARKER));
@@ -492,7 +492,7 @@ mod tests {
         let opts = save_options();
         assert!(opts.text && opts.html && opts.rtf && opts.images && opts.files);
         assert_eq!(opts.max_bytes, 0, "however large");
-        assert!(opts.include_own_writes, "what Ditto-RS pasted last is the user's clipboard too");
+        assert!(opts.include_own_writes, "what Stash pasted last is the user's clipboard too");
         assert!(!opts.respect_privacy_markers, "a password has to come back as well");
         // Unlike what is read for the history with the same options switched off.
         let mut settings = Settings::default();

@@ -439,7 +439,7 @@ fn errors_say_where() {
 #[test]
 fn what_is_outside_the_subset_says_so() {
     for (source, part) in [
-        ("eval(\"1\")", "'eval' is part of ChaiScript but not of Ditto-RS scripts"),
+        ("eval(\"1\")", "'eval' is part of ChaiScript but not of Stash scripts"),
         ("use(\"other.chai\")", "cannot load or run other code"),
         ("eval_file(\"/etc/passwd\")", "cannot load or run other code"),
         ("load_module(\"evil\")", "cannot load or run other code"),
@@ -448,7 +448,7 @@ fn what_is_outside_the_subset_says_so() {
         ("async(fun() { 1 })", "without threads"),
         ("bind(print, 1)", "not available"),
         ("add_global(1, \"x\")", "the word global"),
-        ("class A { }", "Classes are part of ChaiScript but not of Ditto-RS scripts"),
+        ("class A { }", "Classes are part of ChaiScript but not of Stash scripts"),
         ("attr A::x", "Attributes"),
         ("def A::f() { }", "Methods"),
         ("var f = fun[this]() { }", "Classes"),

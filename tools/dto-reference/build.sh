@@ -1,5 +1,5 @@
 #!/bin/sh
-# The reference for Ditto-RS's exported clips: Ditto's own import and export code, built into a
+# The reference for Stash's exported clips: Ditto's own import and export code, built into a
 # small command-line harness, so that files can be exchanged with it.
 #
 #   tools/dto-reference/build.sh <Ditto source folder> [build folder]
@@ -23,7 +23,7 @@
 # With the harness:
 #   make_fixtures.py   wrote crates/ditto-core/tests/fixtures/dto
 #                      (see tests/clip_file_reference.rs)
-#   check.sh           makes them again and compares, and lets Ditto's code read what Ditto-RS
+#   check.sh           makes them again and compares, and lets Ditto's code read what Stash
 #                      exports
 set -eu
 if [ $# -lt 1 ] || [ ! -f "$1/src/Clip_ImportExport.cpp" ]; then

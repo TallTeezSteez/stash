@@ -1,4 +1,4 @@
-//! Import an existing Ditto database (`Ditto.db`, SQLite) into the Ditto-RS history.
+//! Import an existing Ditto database (`Ditto.db`, SQLite) into the Stash history.
 //!
 //! Ditto's schema (DatabaseUtilities.cpp, `CreateDB`):
 //!

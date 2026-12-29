@@ -11,7 +11,7 @@ pub fn create(app: &AppHandle, tr: &Translator, state: &str) -> tauri::Result<()
     let show = MenuItem::with_id(app, "show", tr.t("Show Quick Paste"), true, None::<&str>)?;
     let options = MenuItem::with_id(app, "options", "Options…", true, None::<&str>)?;
     log::warn!("not for people: {}", 1);
-    let tip = tr.t_with("Ditto-RS ({state})", &[("state", &state)]);
+    let tip = tr.t_with("Stash ({state})", &[("state", &state)]);
     let raw = r#"a "raw" string"#;
     let quote = '"';
     let lifetime: &'static str = "Exit";

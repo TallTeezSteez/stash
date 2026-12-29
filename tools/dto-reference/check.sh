@@ -1,14 +1,14 @@
 #!/bin/sh
-# Check Ditto-RS's exported clips against Ditto's own code, in both directions.
+# Check Stash's exported clips against Ditto's own code, in both directions.
 #
 #   tools/dto-reference/check.sh <Ditto source folder>
 #
 # 1. Builds the harness around Ditto's code (build.sh).
 # 2. Makes the reference files again and compares what Ditto's code reads out of them with what
 #    is in the repository (crates/ditto-core/tests/fixtures/dto).
-# 3. Runs the tests that hold Ditto-RS to those files (tests/clip_file_reference.rs): it reads out
+# 3. Runs the tests that hold Stash to those files (tests/clip_file_reference.rs): it reads out
 #    of what Ditto exported what Ditto itself does.
-# 4. The other direction: Ditto-RS exports clips of every kind and Ditto's code imports them.
+# 4. The other direction: Stash exports clips of every kind and Ditto's code imports them.
 #
 # Everything is written under target/dto-reference. Nothing leaves this computer.
 set -eu
@@ -38,8 +38,8 @@ echo "the reference files in the repository are what Ditto's code makes and read
 (cd "$repo" && cargo test -q -p ditto-core --test clip_file_reference)
 
 rm -rf "$work/rust"
-(cd "$repo" && DITTO_RS_DTO_REFERENCE_OUT="$work/rust" cargo test -q -p ditto-core --test clip_file_reference -- --ignored write_a_file_for_dittos_code_to_read)
-"$harness" import "$work/rust/from-ditto-rs.dto" > "$work/rust/from-ditto-rs.import.txt"
-cmp "$work/rust/from-ditto-rs.import.txt" "$work/rust/from-ditto-rs.expected.txt"
-echo "Ditto's code imported what Ditto-RS exported, format for format:"
-cut -c 1-100 "$work/rust/from-ditto-rs.import.txt"
+(cd "$repo" && STASH_DTO_REFERENCE_OUT="$work/rust" cargo test -q -p ditto-core --test clip_file_reference -- --ignored write_a_file_for_dittos_code_to_read)
+"$harness" import "$work/rust/from-stash.dto" > "$work/rust/from-stash.import.txt"
+cmp "$work/rust/from-stash.import.txt" "$work/rust/from-stash.expected.txt"
+echo "Ditto's code imported what Stash exported, format for format:"
+cut -c 1-100 "$work/rust/from-stash.import.txt"

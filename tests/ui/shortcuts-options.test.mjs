@@ -305,7 +305,7 @@ test('conflicts of the first of two keys, and with global hot keys, are explaine
   p.select('Refresh List');
   assert.deepEqual(p.problems(), ['Ctrl+E (“Edit Clip”) waits a moment, because Ctrl+E - X begins with it.']);
   p.select('New Clip');
-  assert.deepEqual(p.problems(), ['Ctrl+` is the global hot key “Open Ditto-RS”, which goes first.']);
+  assert.deepEqual(p.problems(), ['Ctrl+` is the global hot key “Open Stash”, which goes first.']);
   // The hot key is changed further up on the page.
   p.draft.hotkey_activate = 'Ctrl+F12';
   p.D.shortcutOptions.optionChanged();

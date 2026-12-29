@@ -85,11 +85,11 @@ impl HotkeyExtras {
     }
 
     /// The four hot keys, set or not, with the names they go by: Ditto's, save that the first two
-    /// open Ditto-RS.
+    /// open Stash.
     pub fn hotkeys(&self) -> [(&'static str, &String); 4] {
         [
-            (mark("Open Ditto-RS"), &self.activate_2),
-            (mark("Open Ditto-RS"), &self.activate_3),
+            (mark("Open Stash"), &self.activate_2),
+            (mark("Open Stash"), &self.activate_3),
             (mark("Save Current Clipboard"), &self.save_clipboard),
             (mark("Copy And Save Current Clipboard"), &self.copy_and_save_clipboard),
         ]
@@ -353,8 +353,8 @@ mod tests {
         settings.save(&path).unwrap();
         assert_eq!(Settings::load(&path), settings);
         assert_eq!(saved.hotkeys().map(|(name, hotkey)| (name, hotkey.as_str())), [
-            ("Open Ditto-RS", "Ctrl+F12"),
-            ("Open Ditto-RS", ""),
+            ("Open Stash", "Ctrl+F12"),
+            ("Open Stash", ""),
             ("Save Current Clipboard", ""),
             ("Copy And Save Current Clipboard", "Ctrl+Shift+KeyC"),
         ]);

@@ -74,8 +74,8 @@
       // Options saved by a version that could not compare yet have nothing to edit here.
       if (!draft || !draft.compare) return null;
       const path = text('compare.diff_app', t('Diff application path'), {
-        placeholder: t('None: compare in Ditto-RS'),
-        hint: t('Empty: two clips are compared in a window of Ditto-RS. With a diff program here (WinMerge, Beyond Compare, Meld, Visual Studio Code and so on), the two clips are saved as text files and that program is started with them.'),
+        placeholder: t('None: compare in Stash'),
+        hint: t('Empty: two clips are compared in a window of Stash. With a diff program here (WinMerge, Beyond Compare, Meld, Visual Studio Code and so on), the two clips are saved as text files and that program is started with them.'),
       });
       const input = path.querySelector('input');
       input.setAttribute('aria-label', t('Diff application path'));

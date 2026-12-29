@@ -92,7 +92,7 @@ pub struct Incoming {
     pub problems: Vec<String>,
 }
 
-/// Turn what a Ditto (or a Ditto-RS) sent into a clip. The content is empty when nothing
+/// Turn what a Ditto (or a Stash) sent into a clip. The content is empty when nothing
 /// usable was sent.
 pub fn from_wire(mut wire: Vec<WireFormat>) -> Incoming {
     let mut incoming = Incoming::default();
@@ -306,7 +306,7 @@ mod tests {
         assert_eq!(&dib[40..52], &[30, 20, 10, 30, 20, 10, 255, 0, 0, 0, 0, 0]);
         assert_eq!(&dib[52..64], &[0, 0, 255, 30, 20, 10, 30, 20, 10, 0, 0, 0]);
 
-        // A Ditto-RS receiver uses the PNG as it is.
+        // A Stash receiver uses the PNG as it is.
         assert_eq!(from_wire(out.formats.clone()).content, ClipContent::from_png(png));
         // A sender that only has the bitmap (Ditto after a screenshot) gives the same picture.
         let from_bitmap = from_wire(vec![(CF_DIB.into(), dib.to_vec())]).content;

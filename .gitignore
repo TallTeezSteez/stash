@@ -3,8 +3,8 @@
 .DS_Store
 /app/gen/schemas
 
-# The assembled website (tools/build-site.sh)
-/_site/
+# The preview (tools/preview/build.sh)
+/_preview/
 
 # Left by Python when the tests of the tools in tools/ are run (tests/tools)
 __pycache__/

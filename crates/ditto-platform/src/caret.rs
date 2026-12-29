@@ -3,7 +3,7 @@
 //! `CQuickPaste::ShowQPasteWnd`).
 //!
 //! * Windows: the three ways of Ditto, one after the other.
-//! * macOS: through the accessibility interface, for which Ditto-RS needs the permission that the
+//! * macOS: through the accessibility interface, for which Stash needs the permission that the
 //!   paste keystroke needs too. It is never asked for here.
 //! * Linux: programs do not tell one another where their caret is in a way that can be relied on.
 //!   The window can be found under X11.

@@ -91,7 +91,7 @@ pub fn create_popup(app: &AppHandle) -> tauri::Result<WebviewWindow> {
     let screen = app.primary_monitor().ok().flatten().as_ref().map(screen_of);
     let (size, min) = scaled_size(popup_base(&s), POPUP_MIN, zoom, screen);
     let window = crate::web_view::window(app, POPUP, WebviewUrl::App("index.html".into()))
-        .title("Ditto-RS")
+        .title("Stash")
         .inner_size(size.0, size.1)
         .min_inner_size(min.0, min.1)
         .decorations(false)
@@ -503,7 +503,7 @@ pub fn lost_focus(app: &AppHandle) -> bool {
 /// The language has changed: an options window that is open is titled again.
 pub fn retranslate(app: &AppHandle) {
     if let Some(w) = app.get_webview_window(SETTINGS) {
-        let _ = w.set_title(crate::i18n::translator(app).t("Ditto-RS Options"));
+        let _ = w.set_title(crate::i18n::translator(app).t("Stash Options"));
     }
 }
 
@@ -523,7 +523,7 @@ pub fn open_settings(app: &AppHandle) {
     let screen = app.primary_monitor().ok().flatten().as_ref().map(screen_of).map(|(w, h)| (w, h - 40.0));
     let ((width, height), (min_width, min_height)) = scaled_size(SETTINGS_SIZE, SETTINGS_MIN, zoom, screen);
     let built = crate::web_view::window(app, SETTINGS, WebviewUrl::App("settings.html".into()))
-        .title(crate::i18n::translator(app).t("Ditto-RS Options"))
+        .title(crate::i18n::translator(app).t("Stash Options"))
         .inner_size(width, height)
         .min_inner_size(min_width, min_height)
         .center()

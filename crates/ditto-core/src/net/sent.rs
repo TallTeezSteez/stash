@@ -129,7 +129,7 @@ fn read(path: &Path) -> io::Result<Vec<SentClip>> {
 
 /// Write a new file, readable by this user only, and put it in the place of the old one.
 fn write(path: &Path, clips: &[SentClip]) -> io::Result<()> {
-    let saved = Saved { about: "Which clips of copied files Ditto-RS has sent to which computers. They may fetch those files and no others.".into(), sent: clips.to_vec() };
+    let saved = Saved { about: "Which clips of copied files Stash has sent to which computers. They may fetch those files and no others.".into(), sent: clips.to_vec() };
     let json = serde_json::to_vec_pretty(&saved).map_err(io::Error::other)?;
     let temporary = path.with_extension("json.tmp");
     let mut options = fs::OpenOptions::new();

@@ -123,7 +123,7 @@ fn a_clip_of_custom_formats_alone_goes_by_the_name_of_the_first() {
 
 #[test]
 fn a_script_cannot_reach_what_is_not_a_custom_format() {
-    // Formats another part of Ditto-RS may keep with a clip are not handed to scripts this way,
+    // Formats another part of Stash may keep with a clip are not handed to scripts this way,
     // and nothing a script names is made up.
     let content = ClipContent::from_text("x").with("DataObject", vec![1]).with("a,b", vec![2]);
     let source = "print(clip.FormatExists(\"DataObject\"))\nprint(clip.FormatExists(\"a,b\"))\nprint(clip.RemoveFormat(\"a,b\"))\nreturn false";

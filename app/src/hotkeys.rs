@@ -263,7 +263,7 @@ pub fn register_all(app: &AppHandle) -> Vec<String> {
     // In the order in which Ditto makes them, which is that of its list of them.
     let mut wanted: Vec<(String, HotkeyAction, String)> = Vec::new();
     let [second, third, save, copy_and_save] = crate::hotkey_extras::global_hotkeys(&settings, &tr);
-    wanted.push((settings.hotkey_activate.clone(), HotkeyAction::ShowPopup, tr.t("Open Ditto-RS").into()));
+    wanted.push((settings.hotkey_activate.clone(), HotkeyAction::ShowPopup, tr.t("Open Stash").into()));
     wanted.extend([second, third]);
     for (i, hk) in settings.position_hotkeys.iter().enumerate() {
         // Ditto's own ten labels, so that its translations of them apply.
@@ -287,7 +287,7 @@ pub fn register_all(app: &AppHandle) -> Vec<String> {
         match parse(&accelerator) {
             Ok(hotkey) if crate::hotkey_extras::sends_itself(action, &hotkey) => problems.push(crate::hotkey_extras::sends_itself_text(&tr, &label, &accelerator)),
             Ok(hotkey) if !seen.insert(hotkey.id()) => {
-                problems.push(tr.t_with("{label}: {accelerator} is already used by another Ditto-RS hotkey", &[("label", &label), ("accelerator", &accelerator)]));
+                problems.push(tr.t_with("{label}: {accelerator} is already used by another Stash hotkey", &[("label", &label), ("accelerator", &accelerator)]));
             }
             Ok(hotkey) => parsed.push((hotkey, action, label, accelerator)),
             Err(e) => problems.push(format!("{label}: {e}")),

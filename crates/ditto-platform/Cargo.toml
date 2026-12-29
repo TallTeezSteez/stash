@@ -1,6 +1,6 @@
 [package]
 name = "ditto-platform"
-description = "OS integration for Ditto-RS: clipboard read/write/watch, paste keystrokes and focus tracking on Windows, macOS and Linux"
+description = "OS integration for Stash: clipboard read/write/watch, paste keystrokes and focus tracking on Windows, macOS and Linux"
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true

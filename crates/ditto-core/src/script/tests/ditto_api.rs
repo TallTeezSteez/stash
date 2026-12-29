@@ -166,8 +166,8 @@ fn the_app_and_its_window_title() {
     assert_eq!(verdict("return clip.GetActiveApp() == \"chrome.exe\""), Verdict::Cancel);
     assert_eq!(verdict("return clip.GetActiveAppTitle().find(\"Mail\") != -1"), Verdict::Cancel);
     // Ditto hands over the name of the app in lower case; the title is left as it is.
-    let copy = ScriptEnv::for_copy(Some("Google Chrome"), Some("Ditto-RS - GitHub"), vec![1]);
-    assert_eq!((copy.active_app.as_str(), copy.active_app_title.as_str()), ("google chrome", "Ditto-RS - GitHub"));
+    let copy = ScriptEnv::for_copy(Some("Google Chrome"), Some("Stash - GitHub"), vec![1]);
+    assert_eq!((copy.active_app.as_str(), copy.active_app_title.as_str()), ("google chrome", "Stash - GitHub"));
     assert_eq!(ScriptEnv::for_copy(Some("EXCEL.EXE"), None, vec![]).active_app, "excel.exe");
     assert_eq!(ScriptEnv::for_copy(None, None, vec![]).active_app, "");
     // A paste script is given neither, as in Ditto.
@@ -223,7 +223,7 @@ fn ascii_text_matches_regex_wants_the_whole_text_to_match() {
     // A pattern that cannot be used is an error of the script, with the reason.
     let error = fails_with("clip.AsciiTextMatchesRegex(\"(unclosed\")", "Invalid regular expression");
     assert_eq!((error.kind, error.line, error.column), (ErrorKind::Runtime, 1, 1));
-    fails_with("clip.AsciiTextMatchesRegex(\"(a)\\\\1\")", "back-references such as \\1 are not supported in Ditto-RS");
+    fails_with("clip.AsciiTextMatchesRegex(\"(a)\\\\1\")", "back-references such as \\1 are not supported in Stash");
     fails_with("clip.AsciiTextMatchesRegex(\"a(?=b)\")", "look-ahead");
     fails_with("clip.AsciiTextMatchesRegex()", "it is called as clip.AsciiTextMatchesRegex(\"regular expression\")");
     fails_with("clip.AsciiTextMatchesRegex(1)", "it is called as clip.AsciiTextMatchesRegex");

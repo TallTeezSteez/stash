@@ -20,6 +20,9 @@
     check: '<path d="m5 12 5 5 9-10"/>',
     close: '<path d="M6 6l12 12M18 6 6 18"/>',
     cog: '<circle cx="12" cy="12" r="3"/><path d="M12 3.500v3M12 17.500v3M3.500 12h3M17.500 12h3M6 6l2.100 2.100M15.900 15.900 18 18M18 6l-2.100 2.100M8.100 15.900 6 18"/>',
+    text: '<path d="M5 7h14M5 12h14M5 17h8"/>',
+    link: '<path d="M10 14a4 4 0 0 0 5.700 0l3-3a4 4 0 0 0-5.700-5.700l-1 1"/><path d="M14 10a4 4 0 0 0-5.700 0l-3 3a4 4 0 0 0 5.700 5.700l1-1"/>',
+    image: '<rect x="4" y="5" width="16" height="14" rx="2.500"/><circle cx="9" cy="10" r="1.500"/><path d="m5 17 4.500-4.500 3 3L15 13l4.500 4.500"/>',
     clips: '<rect x="6" y="4" width="12" height="16" rx="2"/><path d="M9 4h6v3H9z"/>',
   };
 
@@ -49,6 +52,8 @@
     query: '',
     // Ditto's "Show Starred Clips".
     starred: false,
+    // Which kind of clips the list shows: one of FILTERS.
+    filter: 'all',
     transforms: [],
     capturePaused: false,
     targetApp: null,
@@ -77,6 +82,9 @@
 
   // Translated where they are shown: t(MODE_LABELS[mode]).
   const MODE_LABELS = { wildcard: mark('Wildcard'), contains: mark('Contains'), regex: mark('Regex') };
+
+  // The buttons under the search box. The app knows them by the same names (ditto-core's ClipFilter).
+  const FILTERS = [['all', mark('All')], ['text', mark('Text')], ['links', mark('Links')], ['images', mark('Images')], ['files', mark('Files')], ['pinned', mark('Pinned')]];
 
   // ---- helpers ------------------------------------------------------------------------
 
@@ -161,6 +169,48 @@
     formattedObserver.observe(node);
   }
 
+  /** A text that is one web address and nothing else. */
+  const isLink = (clip) => clip.kind === 'text' && /^(?:https?:\/\/|www\.)\S+$/i.test(clip.description.trim());
+
+  // What Windows calls some programs is not what people call them.
+  const APP_NAMES = {
+    msedge: 'Edge', code: 'VS Code', windowsterminal: 'Terminal', winword: 'Word', powerpnt: 'PowerPoint', olk: 'Outlook',
+    'ms-teams': 'Teams', applicationframehost: '', snippingtool: 'Snipping Tool',
+  };
+
+  /** The program a clip was copied in, as people know it: "chrome.exe" is Chrome. */
+  function appName(clip) {
+    const name = String(clip.source_app || '').replace(/\.exe$/i, '');
+    const known = APP_NAMES[name.toLowerCase()];
+    if (known !== undefined) return known;
+    if (name.length > 3 && name === name.toUpperCase()) return name[0] + name.slice(1).toLowerCase();
+    return name && name[0].toUpperCase() + name.slice(1);
+  }
+
+  /** What stands at the beginning of a row: what kind of clip it is. */
+  function tile(name) {
+    const box = el('span', 'tile');
+    box.append(icon(name));
+    return box;
+  }
+
+  /** Pins a clip to the top, or lets go of it. */
+  function pinButton(clip, sticky) {
+    const button = el('button', sticky ? 'pin sticky' : 'pin');
+    button.type = 'button';
+    button.tabIndex = -1;
+    button.title = t(sticky ? 'Remove Sticky Setting' : 'Make Top Sticky Clip');
+    button.setAttribute('aria-label', button.title);
+    button.append(icon('pin'));
+    button.addEventListener('click', (e) => {
+      e.stopPropagation();
+      eachClip([clip.id], 'set_sticky', sticky ? 'remove' : 'top').catch(() => {});
+      searchEl.focus();
+    });
+    button.addEventListener('dblclick', (e) => e.stopPropagation());
+    return button;
+  }
+
   function renderRow(clip, index) {
     const row = el('div', 'clip');
     row.dataset.index = String(index);
@@ -168,18 +218,20 @@
     if (clip.group) {
       row.classList.add('group-row');
       const text = el('div', 'text', clip.group.name);
+      row.append(tile('folder'));
       const body = el('div', 'body');
       body.append(text);
       const badges = el('div', 'badges');
       if (X && X.groupHasKey(clip.group.id)) badges.append(icon('keyboard'));
-      badges.append(el('span', 'count', String(clip.group.clip_count)), icon('folder'));
-      row.append(el('span', 'num', S.settings.show_quick_paste_numbers && index < 10 ? String((index + 1) % 10) : ''), body, badges);
+      badges.append(el('span', 'count', String(clip.group.clip_count)));
+      row.append(body, badges, el('span', 'num', S.settings.show_quick_paste_numbers && index < 10 ? String((index + 1) % 10) : ''));
       row.setAttribute('aria-label', `${t('Group')}: ${clip.group.name}`);
       return row;
     }
 
     const num = el('span', 'num', S.settings.show_quick_paste_numbers && index < 10 ? String((index + 1) % 10) : '');
-    row.append(num);
+    const link = isLink(clip);
+    row.append(tile(clip.kind === 'image' ? 'image' : clip.kind === 'files' ? 'file' : link ? 'link' : 'text'));
     // It has been used since it was copied.
     const pasted = clip.last_used_at !== clip.created_at;
     row.classList.toggle('pasted', pasted && S.settings.show_pasted_indicator);
@@ -214,26 +266,24 @@
       if (from) box.append(el('span', 'more', from));
       body.append(box);
     } else {
-      const text = displayText(clip.description);
+      const text = link ? clip.description.trim().replace(/^https?:\/\/(?:www\.)?/i, '').replace(/\/$/, '') : displayText(clip.description);
       const node = el('div', 'text', text || t('(blank)'));
       if (!text.trim()) node.classList.add('blank');
       if (S.settings.draw_rtf && clip.formats.includes('rtf')) drawFormatted(node, clip.id);
       body.append(node);
       if (clip.kind === 'image') body.append(el('div', 'image-label', t('Image')));
     }
+    const about = [clip.kind === 'image' && clip.description, appName(clip), D.timeAgo(clip.created_at)].filter(Boolean).join(' · ');
+    if (about) body.append(el('div', 'meta', about));
     row.append(body);
 
     const badges = el('span', 'badges');
     const sticky = inGroup() && !S.starred ? clip.group_sticky : clip.sticky;
-    if (sticky) {
-      const pin = icon('pin');
-      pin.classList.add('sticky');
-      badges.append(pin);
-    }
     if (clip.hotkey) badges.append(icon('keyboard'));
     if (clip.never_auto_delete) badges.append(icon('lock'));
     if ((!inGroup() || S.starred) && clip.group_id != null) badges.append(icon('folder'));
     if (badges.childNodes.length) row.append(badges);
+    row.append(pinButton(clip, sticky), num);
     return row;
   }
 
@@ -314,6 +364,8 @@
     if (S.query) {
       empty.append(el('strong', null, t('No clips match “{query}”', { query: S.query })));
       empty.append(el('span', null, t('{mode} search - Esc clears it', { mode: t(MODE_LABELS[S.settings.search_mode]) })));
+    } else if (S.filter !== 'all') {
+      empty.append(el('strong', null, t('Nothing here yet')));
     } else if (S.starred) {
       empty.append(el('strong', null, t('There are no starred clips')));
     } else if (inGroup()) {
@@ -351,6 +403,17 @@
 
   // ---- data -----------------------------------------------------------------------------
 
+  const listRequest = (offset, limit) => ({ scope: S.scope, query: S.query, starred: S.starred, ...(S.filter === 'all' ? {} : { filter: S.filter }), offset, limit });
+
+  /** Show one kind of clips only, or all of them again. */
+  function setFilter(filter) {
+    if (S.filter === filter) return Promise.resolve();
+    S.filter = filter;
+    updateFilters();
+    closeDescription();
+    return reload({ resetCursor: true });
+  }
+
   async function reload({ resetCursor = false } = {}) {
     const seq = ++S.reloadSeq;
     const keepId = resetCursor ? null : (currentClip() || {}).id;
@@ -358,7 +421,7 @@
     const limit = resetCursor ? PAGE : Math.max(PAGE, S.items.length);
     let res;
     try {
-      res = await invoke('list_clips', { request: { scope: S.scope, query: S.query, starred: S.starred, offset: 0, limit } });
+      res = await invoke('list_clips', { request: listRequest(0, limit) });
     } catch (e) {
       toast(String(e), 'error');
       return;
@@ -398,7 +461,7 @@
     S.loading = true;
     const seq = S.reloadSeq;
     try {
-      const res = await invoke('list_clips', { request: { scope: S.scope, query: S.query, starred: S.starred, offset: S.items.length, limit } });
+      const res = await invoke('list_clips', { request: listRequest(S.items.length, limit) });
       if (seq !== S.reloadSeq) return;
       const start = S.items.length;
       S.items.push(...res.items, ...groupRows(res));
@@ -619,6 +682,21 @@
     if (D.windowLook) D.windowLook.header();
   }
 
+  function updateFilters() {
+    const box = $('filters');
+    box.textContent = '';
+    for (const [id, label] of FILTERS) {
+      const button = el('button', 'chip', t(label));
+      button.type = 'button';
+      button.setAttribute('aria-pressed', id === S.filter ? 'true' : 'false');
+      button.addEventListener('click', () => {
+        setFilter(id);
+        searchEl.focus();
+      });
+      box.append(button);
+    }
+  }
+
   function updateModeButton() {
     $('mode-button').textContent = t(MODE_LABELS[S.settings.search_mode] || MODE_LABELS.wildcard);
   }
@@ -628,13 +706,13 @@
     banner.textContent = '';
     banner.hidden = true;
     if (S.info && S.info.database_problem) {
-      banner.append(el('span', null, `${t('Ditto-RS was unable to open its database, waiting until it can be opened. Update the path in Options if needed. Path:')} ${D.database.inText(S.info.db_path)}`));
+      banner.append(el('span', null, `${t('Stash was unable to open its database, waiting until it can be opened. Update the path in Options if needed. Path:')} ${D.database.inText(S.info.db_path)}`));
       const btn = el('button', 'btn', t('Options…'));
       btn.addEventListener('click', () => invoke('open_settings'));
       banner.append(btn);
       banner.hidden = false;
     } else if (S.info && !S.info.can_paste) {
-      banner.append(el('span', null, t('Allow Accessibility access so Ditto-RS can paste for you. Until then, clips are copied and you paste with {shortcut}.', { shortcut: isMac ? '⌘V' : 'Ctrl+V' })));
+      banner.append(el('span', null, t('Allow Accessibility access so Stash can paste for you. Until then, clips are copied and you paste with {shortcut}.', { shortcut: isMac ? '⌘V' : 'Ctrl+V' })));
       const btn = el('button', 'btn', t('Allow…'));
       btn.addEventListener('click', async () => {
         await invoke('request_paste_permission');
@@ -1163,7 +1241,7 @@
 
   /** What is behind a dialog: the Tab key does not lead there while it is open. */
   function behind(inert) {
-    for (const name of ['.titlebar', '.searchbar', '#list', '#banner', '#preview']) {
+    for (const name of ['.titlebar', '.searchbar', '#filters', '#list', '#banner', '#preview']) {
       const part = document.querySelector(name);
       if (part) part.inert = inert;
     }
@@ -1658,6 +1736,7 @@
   function closeSomething() {
     if (S.preview.open && !S.preview.onTop) closePreview();
     else if (searchEl.value || S.starred) clearSearch();
+    else if (S.filter !== 'all') setFilter('all');
     else if (!D.windowLook || !D.windowLook.escape()) hide();
   }
 
@@ -1901,6 +1980,16 @@
       S.follow = { until: Date.now() + 3000, id: null };
     });
 
+    // The window has no frame: it is moved by what is empty around the search box, too.
+    for (const place of [document.querySelector('.searchbar'), $('filters')]) {
+      place.addEventListener('mousedown', (e) => {
+        if (e.button !== 0 || (e.target !== place && !e.target.closest('.search-icon'))) return;
+        e.preventDefault();
+        const own = D.T && D.T.window && D.T.window.getCurrentWindow && D.T.window.getCurrentWindow();
+        if (own && own.startDragging) own.startDragging().catch(() => {});
+      });
+    }
+
     $('group-button').addEventListener('click', () => openMenuBelow('group-button', groupMenuItems()));
     $('menu-button').addEventListener('click', () => openMenuBelow('menu-button', systemMenuItems()));
     $('pin-button').addEventListener('click', toggleKeepOpen);
@@ -1975,6 +2064,7 @@
       // Another language: the listener below draws everything again.
       await D.setLanguage(S.settings.language);
       updateHeader();
+      updateFilters();
       updateModeButton();
       renderList();
     });
@@ -2008,6 +2098,8 @@
       searchEl.value = '';
       S.query = '';
       S.starred = false;
+      S.filter = 'all';
+      updateFilters();
     }
     try {
       S.info = await invoke('app_info');
@@ -2036,6 +2128,7 @@
     if (!S.info) return; // still starting: init draws everything
     applyTitles();
     updateHeader();
+    updateFilters();
     updateModeButton();
     updateBanner();
     renderList();
@@ -2074,6 +2167,7 @@
     if (D.lastTen) lastTen = D.lastTen.attach({ S, X });
     await loadGroups();
     updateHeader();
+    updateFilters();
     updateModeButton();
     updateBanner();
     bindEvents();
@@ -2082,6 +2176,6 @@
   }
 
   init().catch((e) => {
-    document.body.textContent = t('Ditto-RS could not start its window: {error}', { error: e });
+    document.body.textContent = t('Stash could not start its window: {error}', { error: e });
   });
 })();

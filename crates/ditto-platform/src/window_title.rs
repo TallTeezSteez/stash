@@ -6,11 +6,11 @@
 //! * Windows: always.
 //! * Linux: under X11, and for X11 windows under Wayland. Wayland itself does not tell one
 //!   app the titles of another's windows.
-//! * macOS: once Ditto-RS has the Accessibility permission, the one sending the paste
+//! * macOS: once Stash has the Accessibility permission, the one sending the paste
 //!   keystroke needs too. It is never asked for here.
 
 /// The title of the window that has the keyboard, or `None` when there is none, when it is
-/// one of Ditto-RS's own, or when the system does not let the title be read.
+/// one of Stash's own, or when the system does not let the title be read.
 pub fn foreground_window_title() -> Option<String> {
     imp::foreground_window_title().map(|title| title.trim_matches('\0').to_string()).filter(|title| !title.is_empty())
 }

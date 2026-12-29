@@ -607,8 +607,8 @@ test('a global hot key that the window does not get goes before its shortcuts', 
     copy_buffers: { buffers: [{}, { copy_hotkey: 'Ctrl+Alt+KeyC', paste_hotkey: '', cut_hotkey: 7 }, null] },
   });
   const found = win.conflicts(settings);
-  assert.deepEqual(found.get('new_clip'), [{ keys: 'Mod+`', kind: 'global', name: 'Open Ditto-RS', press: 'Mod+`' }, { keys: 'Mod+Alt+F1', kind: 'global', name: 'Open Ditto-RS', press: 'Mod+Alt+F1' }]);
-  assert.deepEqual(found.get('edit_clip').map((c) => [c.kind, c.name]), [['global', 'Open Ditto-RS'], ['global', 'Save Current Clipboard']]);
+  assert.deepEqual(found.get('new_clip'), [{ keys: 'Mod+`', kind: 'global', name: 'Open Stash', press: 'Mod+`' }, { keys: 'Mod+Alt+F1', kind: 'global', name: 'Open Stash', press: 'Mod+Alt+F1' }]);
+  assert.deepEqual(found.get('edit_clip').map((c) => [c.kind, c.name]), [['global', 'Open Stash'], ['global', 'Save Current Clipboard']]);
   assert.deepEqual(found.get('options').map((c) => [c.kind, c.name]), [['global', 'Copy And Save Current Clipboard']]);
   assert.deepEqual(found.get('refresh_list'), [{ keys: 'Mod+K Mod+Alt+C', kind: 'global', name: 'Copy Buffer 2', press: 'Mod+Alt+C' }]);
   // The others are keys like any other while the window is in front, as Ditto gives them back then.
@@ -618,7 +618,7 @@ test('a global hot key that the window does not get goes before its shortcuts', 
   }))], []);
   // On a Mac the hot keys mean the Control key, and Super is ⌘.
   const onMac = mac.conflicts(withKeys({ new_clip: ['Ctrl+`'], edit_clip: ['Mod+Shift+V'] }, { hotkey_activate: 'Ctrl+Backquote', hotkeys_more: { save_clipboard: 'Super+Shift+KeyV' } }));
-  assert.deepEqual([...onMac].map(([id, list]) => [id, list[0].name]), [['new_clip', 'Open Ditto-RS'], ['edit_clip', 'Save Current Clipboard']]);
+  assert.deepEqual([...onMac].map(([id, list]) => [id, list[0].name]), [['new_clip', 'Open Stash'], ['edit_clip', 'Save Current Clipboard']]);
   // Damaged or foreign hot keys are no conflict.
   for (const keys of [undefined, null, 5, {}, '', '+', 'Ctrl+', 'Ctrl+NoSuchKey', 'Hyper+KeyE']) assert.deepEqual([...win.conflicts(withKeys({}, { hotkey_activate: keys, position_hotkeys: keys, copy_buffers: keys, hotkeys_more: keys }))], [], String(keys));
 });

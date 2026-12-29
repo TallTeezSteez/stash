@@ -99,7 +99,7 @@ fn grace() {
     std::thread::sleep(Duration::from_millis(400));
 }
 
-/// One computer running Ditto-RS.
+/// One computer running Stash.
 struct Computer {
     host: Arc<TestHost>,
     node: Arc<Node>,
@@ -1029,13 +1029,13 @@ fn ditto_receiver(harness: &std::ffi::OsStr, passwords: &str) -> (std::process::
 
 /// For `tools/net-reference/check.sh`: clips cross in both directions over 127.0.0.1 between
 /// this app's listener and sender and Ditto's own socket code. The harness named by
-/// `DITTO_RS_NET_REFERENCE_HARNESS` is built from Ditto's `SendSocket.cpp`, `RecieveSocket.cpp`
+/// `STASH_NET_REFERENCE_HARNESS` is built from Ditto's `SendSocket.cpp`, `RecieveSocket.cpp`
 /// and encryption as they are; what `Client.cpp` and `Server.cpp` do around those is written
 /// out in `tools/net-reference/harness_net.cpp`.
 #[test]
 #[ignore = "needs the harness built by tools/net-reference/build.sh"]
 fn clips_cross_between_this_app_and_dittos_own_socket_code() {
-    let harness = std::env::var_os("DITTO_RS_NET_REFERENCE_HARNESS").expect("set DITTO_RS_NET_REFERENCE_HARNESS to the harness built by tools/net-reference/build.sh");
+    let harness = std::env::var_os("STASH_NET_REFERENCE_HARNESS").expect("set STASH_NET_REFERENCE_HARNESS to the harness built by tools/net-reference/build.sh");
     let fixtures = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../crates/ditto-core/tests/fixtures/net");
     let hex = |bytes: &[u8]| bytes.iter().map(|b| format!("{b:02x}")).collect::<String>();
     // Ditto's number of key rounds and the password it starts out with.
@@ -1071,7 +1071,7 @@ fn clips_cross_between_this_app_and_dittos_own_socket_code() {
     assert_eq!((here.clips().len(), here.received()), (3, 3));
 
     // The app sends by hand to a Ditto that has the password among its receive passwords.
-    let clips = [rich_clip(), ClipContent::from_png(png(48)), ClipContent::from_text("Hello from Ditto-RS\nand a second line")];
+    let clips = [rich_clip(), ClipContent::from_png(png(48)), ClipContent::from_text("Hello from Stash\nand a second line")];
     let ids: Vec<i64> = clips.iter().map(|clip| here.add(clip)).collect();
     let (mut ditto, port, mut says) = ditto_receiver(&harness, "AnotherPassword,LetMeIn");
     let mut expected = String::new();

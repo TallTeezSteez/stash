@@ -6,6 +6,7 @@ use serde::{Deserialize, Serialize};
 
 use crate::Result;
 use crate::search::{SearchMode, SearchScopes};
+use crate::window_look::CaptionSide;
 
 /// Which clipboard formats are captured (Ditto: Options → Supported Types).
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
@@ -153,7 +154,7 @@ pub struct Settings {
     /// The language of the interface, by its code: "en", "de", "pt-BR" (Ditto `LanguageFile`,
     /// English unless the user chooses another). See [`crate::i18n`].
     pub language: String,
-    /// Clip compare: the diff program, if not Ditto-RS's own compare window.
+    /// Clip compare: the diff program, if not Stash's own compare window.
     pub compare: crate::compare::CompareSettings,
     /// The folders clips were last imported from and exported to (Ditto `LastImportDir`,
     /// `LastExportDir`). Not shown in the options.
@@ -278,17 +279,30 @@ impl Settings {
     }
 
     /// What a new user begins with, and what "Reset to Defaults" leads back to. Ditto's window opens
-    /// at the text caret, where a system can tell where that is. For those who have had Ditto-RS
+    /// at the text caret, where a system can tell where that is. For those who have had Stash
     /// longer than that it goes on opening where it did.
     pub fn fresh() -> Settings {
         let mut settings = Settings::default();
         settings.window.at_caret = cfg!(any(target_os = "windows", target_os = "macos"));
+        // How Stash looks: the search box on top, the bar with the buttons below, one line of each clip.
+        settings.window.caption = CaptionSide::Bottom;
+        settings.window.always_show_scroll_bar = false;
+        settings.lines_per_clip = 1;
+        settings.window_width = 460;
+        settings.window_height = 600;
+        if cfg!(target_os = "windows") {
+            // Windows' own clipboard history has this key until it is taken from it. The second one always works.
+            settings.hotkey_activate = "Super+KeyV".into();
+            settings.hotkeys_more.activate_2 = "Ctrl+Alt+KeyV".into();
+            // Most password managers mark what they copy as private. This is for what is not marked.
+            settings.copy_app_exclude = "1Password*;Bitwarden*;KeePass*".into();
+        }
         settings
     }
 
     /// [`Settings::fresh`] for a portable copy (a file named `portable` beside the program): it keeps
     /// 100 clips, as Ditto's portable build does. That build also starts without receiving clips
-    /// from friends (`GetDisableRecieve`), as every copy of Ditto-RS does.
+    /// from friends (`GetDisableRecieve`), as every copy of Stash does.
     pub fn fresh_portable() -> Settings {
         Settings { max_entries: 100, ..Settings::fresh() }
     }

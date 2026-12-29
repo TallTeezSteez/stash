@@ -1,7 +1,7 @@
 //! Comparing the text of two clips, for the compare window.
 //!
 //! Ditto's "Compare" menu saves the two clips as text files and hands them to an external diff
-//! program (`CClipCompare`, see [`crate::compare`]). Ditto-RS can do that too, but by default it
+//! program (`CClipCompare`, see [`crate::compare`]). Stash can do that too, but by default it
 //! shows the differences itself, and this is the comparison behind that window.
 //!
 //! [`compare`] splits both texts into lines, finds the lines they share and describes everything

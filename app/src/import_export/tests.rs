@@ -179,10 +179,10 @@ fn a_second_launch_names_its_file_from_where_it_was_launched() {
     let named = |args: &[&str], folder: &str| named_file(&args.iter().map(|arg| arg.to_string()).collect::<Vec<_>>(), folder);
     let here = std::env::temp_dir();
     let here = here.to_str().unwrap();
-    assert_eq!(named(&["ditto-rs", "clips.dto"], here), Some(Path::new(here).join("clips.dto")));
+    assert_eq!(named(&["stash", "clips.dto"], here), Some(Path::new(here).join("clips.dto")));
     let absolute = Path::new(here).join("other").join("clips.dto");
-    assert_eq!(named(&["ditto-rs", absolute.to_str().unwrap()], "somewhere else"), Some(absolute));
-    for other in [&[][..], &["ditto-rs"], &["ditto-rs", "--show"], &["ditto-rs", "--bogus"], &["clips.dto"], &["ditto-rs", "--import", "clips.dto"]] {
+    assert_eq!(named(&["stash", absolute.to_str().unwrap()], "somewhere else"), Some(absolute));
+    for other in [&[][..], &["stash"], &["stash", "--show"], &["stash", "--bogus"], &["clips.dto"], &["stash", "--import", "clips.dto"]] {
         assert_eq!(named(other, here), None, "{other:?}");
     }
 }

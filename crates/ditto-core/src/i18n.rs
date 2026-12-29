@@ -5,7 +5,7 @@
 //! nothing is ever blank (Ditto does the same: an item without a translation keeps its text).
 //!
 //! The catalogues are the files in `ui/lang/`, one per language. `tools/i18n_convert.py` makes
-//! them: from Ditto's own language files where the English text is one Ditto-RS uses, and from
+//! them: from Ditto's own language files where the English text is one Stash uses, and from
 //! `tools/i18n/machine/` for the rest, which was translated by machine. The two are kept apart
 //! in the file, and what a person wrote goes before what a machine did. The interface
 //! (`ui/i18n.js`) reads the same files by the same rules.
@@ -653,7 +653,7 @@ mod tests {
         // From Ditto's Deutsch.xml.
         assert_eq!(german.t("Cancel"), "Abbrechen");
         assert_eq!(german.t("Options…"), "Optionen…");
-        // Not in Ditto: Ditto-RS's own text stays as it is written.
+        // Not in Ditto: Stash's own text stays as it is written.
         assert_eq!(german.t("A string Ditto never had"), "A string Ditto never had");
         assert_eq!(german.t_with("A string with {count} in it", &[("count", &3)]), "A string with 3 in it");
         assert_eq!(Translator::new("he").direction(), Direction::Rtl);

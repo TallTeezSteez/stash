@@ -142,7 +142,7 @@ fn a_diff_program_gets_the_two_clips_as_files() {
     assert_eq!(started.left, started.right);
     assert_eq!(arguments, [started.left.display().to_string(), started.left.display().to_string()]);
 
-    // When Ditto-RS starts, whatever is left from the last run goes.
+    // When Stash starts, whatever is left from the last run goes.
     assert_eq!(compare::remove_files(&dir, None), 2);
     assert_eq!(std::fs::read_dir(&dir).unwrap().count(), 0);
 }

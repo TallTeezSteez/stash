@@ -1,4 +1,4 @@
-"""Tests of tools/i18n_extract.py, which lists the text Ditto-RS shows to people.
+"""Tests of tools/i18n_extract.py, which lists the text Stash shows to people.
 
 Run: python3 -I -B -m unittest discover -s tests/tools -t tests/tools
 (`node --test tests/ui/` runs them too, through tests/ui/tools.test.mjs.)
@@ -258,7 +258,7 @@ class Pages(unittest.TestCase):
         self.assertEqual(found, ["Save"])
 
     def test_unmarked_text_is_listed_apart(self):
-        found, loose, _problems = self.page('<title>Ditto-RS</title><p>Fish &amp; chips</p><img alt="A picture"><script>var a = "no";</script><style>.a{}</style>')
+        found, loose, _problems = self.page('<title>Stash</title><p>Fish &amp; chips</p><img alt="A picture"><script>var a = "no";</script><style>.a{}</style>')
         self.assertEqual(found, [])
         self.assertEqual(loose, ["Fish & chips", "A picture"])
 
@@ -358,7 +358,7 @@ class WholeTree(unittest.TestCase):
     def test_calls_mode_reads_exactly_the_wrapped_strings(self):
         strings, problems, unmarked = extract.extract(TREE, "calls")
         self.assertEqual(sorted(strings), sorted([
-            "A 'quoted' word and a line\nbreak", "Capitalise Case", "Delete group “{name}”?", "Delete this clip?", "Delete {count} clips?", "Ditto-RS ({state})",
+            "A 'quoted' word and a line\nbreak", "Capitalise Case", "Delete group “{name}”?", "Delete this clip?", "Delete {count} clips?", "Stash ({state})",
             "Esc cancels", "Marked by its path", "Marked in Rust", "Menu", "Option pages", "Paste", "Paste, Don't Change Clip Order", "Regex", "Reset to Defaults",
             "Save", "Search clips", "Show Quick Paste", "Type to search", "UPPER CASE", "Wildcard", "lower case", "{count} clip", "{count} clips",
         ]))
@@ -376,14 +376,14 @@ class WholeTree(unittest.TestCase):
         self.assertEqual(problems, [])
         self.assertEqual(sorted(strings), sorted([
             'a "raw" string', "A 'quoted' word and a line\nbreak", "A Label", "All clips", "Capitalise Case", "Click again to confirm", "clips", "Copied {0} clips", "days",
-            "Delete group “{name}”?", "Delete this clip?", "Delete {count} clips?", "Ditto-RS ({state})", "Esc cancels", "Exit", "Fish & chips",
+            "Delete group “{name}”?", "Delete this clip?", "Delete {count} clips?", "Stash ({state})", "Esc cancels", "Exit", "Fish & chips",
             "Install Tesseract to search the text in images: the tesseract-ocr package.", "lower case", "Marked by its path", "Marked in Rust", "Menu", "Option pages",
             "Options…", "Paste", "Paste, Don't Change Clip Order", "Regex", "Reset to Defaults", "Save", "Saved to {0} - {1}", "Search clips", "Show Quick Paste",
             "shown until the script runs", "Type to search", "UPPER CASE", "Wildcard", "{label}: could not register {0} ({e})",
         ]))
         # Not text for people: names, commands, comments, tests, the reviewed lists, the translator's own file.
         for absent in ["use strict", "div", "paste_clips", "main", "error", "Ctrl+K", "Enter", "show", "options", "Not this, it is a comment", "Only in a test",
-                       "Not in a listed function", "not for people: {0}", "Ditto-RS Options", "Text inside the translator", "clip", "not text", "app.js"]:
+                       "Not in a listed function", "not for people: {0}", "Stash Options", "Text inside the translator", "clip", "not text", "app.js"]:
             self.assertNotIn(absent, strings)
 
     def test_a_listed_rust_file_that_is_gone_is_a_problem(self):

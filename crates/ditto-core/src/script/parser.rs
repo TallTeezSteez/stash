@@ -60,7 +60,7 @@ fn describe(tok: &Tok) -> String {
 }
 
 fn unsupported(pos: Pos, what: &str) -> ScriptError {
-    ScriptError::syntax(pos, format!("{what} are part of ChaiScript but not of Ditto-RS scripts"))
+    ScriptError::syntax(pos, format!("{what} are part of ChaiScript but not of Stash scripts"))
 }
 
 impl Parser {
@@ -1081,7 +1081,7 @@ mod tests {
         assert!(error("def (a) { }").message.contains("name of the function"));
         assert!(error("def if() { }").message.contains("reserved word"));
         assert!(error("var return = 1").message.contains("reserved word"));
-        assert!(error("def A::f() { }").message.contains("not of Ditto-RS scripts"));
+        assert!(error("def A::f() { }").message.contains("not of Stash scripts"));
         assert!(error("class A { }").message.contains("Classes"));
         assert!(error("fun(x) x").message.contains("needs braces"));
     }

@@ -2,7 +2,7 @@
 //!
 //! Like Ditto, a file named `portable` next to the executable switches to portable mode
 //! (Ditto's portable zip ships exactly such an empty marker file): data is then kept in a
-//! `Ditto-RS Data` folder beside the executable. `DITTO_RS_DATA_DIR` overrides everything.
+//! `Stash Data` folder beside the executable. `STASH_DATA_DIR` overrides everything.
 
 use std::path::{Path, PathBuf};
 
@@ -22,14 +22,14 @@ pub struct Paths {
 
 impl Paths {
     pub fn resolve() -> Paths {
-        if let Some(dir) = std::env::var_os("DITTO_RS_DATA_DIR").filter(|d| !d.is_empty()) {
+        if let Some(dir) = std::env::var_os("STASH_DATA_DIR").filter(|d| !d.is_empty()) {
             return Paths::in_dir(PathBuf::from(dir), false);
         }
         let exe_dir = std::env::current_exe().ok().and_then(|p| p.parent().map(Path::to_path_buf));
         if let Some(dir) = exe_dir.filter(|d| d.join("portable").is_file()) {
-            return Paths::in_dir(dir.join("Ditto-RS Data"), true);
+            return Paths::in_dir(dir.join("Stash Data"), true);
         }
-        let base = dirs::data_dir().unwrap_or_else(|| PathBuf::from(".")).join("Ditto-RS");
+        let base = dirs::data_dir().unwrap_or_else(|| PathBuf::from(".")).join("Stash");
         Paths::in_dir(base, false)
     }
 
@@ -74,7 +74,7 @@ mod tests {
     fn a_portable_copy_begins_with_fewer_clips() {
         let dir = tempfile::tempdir().unwrap();
         let installed = Paths::in_dir(dir.path().join("installed"), false).fresh_settings();
-        let portable = Paths::in_dir(dir.path().join("Ditto-RS Data"), true).fresh_settings();
+        let portable = Paths::in_dir(dir.path().join("Stash Data"), true).fresh_settings();
         assert_eq!((installed, portable), (Settings::fresh(), Settings::fresh_portable()));
     }
 }
