@@ -84,18 +84,24 @@ Clips
 
 # A program to paste into. It writes down what is in its box.
 $typed = Join-Path $Out "typed.txt"
+$ready = Join-Path $Out "ready.txt"
 $box = Join-Path $Out "box.ps1"
 @"
 Add-Type -AssemblyName System.Windows.Forms
 `$f = New-Object System.Windows.Forms.Form; `$f.Text = 'Paste here'; `$f.TopMost = `$false
 `$t = New-Object System.Windows.Forms.TextBox; `$t.Multiline = `$true; `$t.Dock = 'Fill'; `$f.Controls.Add(`$t)
 `$t.Add_TextChanged({ [IO.File]::WriteAllText('$typed', `$t.Text) })
-`$f.Add_Shown({ `$f.Activate(); `$t.Focus() })
+`$f.Add_Shown({ `$f.Activate(); `$t.Focus(); [IO.File]::WriteAllText('$ready', 'yes') })
 [System.Windows.Forms.Application]::Run(`$f)
 "@ | Set-Content $box
-$other = Start-Process pwsh -ArgumentList "-NoProfile", "-STA", "-File", $box -PassThru -WindowStyle Minimized
-Until "the other program is there" { $other.Refresh(); [Win]::Seen($other.Id) }
+$other = Start-Process pwsh -ArgumentList "-NoProfile", "-STA", "-File", $box -PassThru
+Until "the other program is there" { Test-Path $ready }
 Start-Sleep 2
+[System.Windows.Forms.SendKeys]::SendWait("Copied from here")
+Start-Sleep 1
+[System.Windows.Forms.SendKeys]::SendWait("^a")
+[System.Windows.Forms.SendKeys]::SendWait("^c")
+Until "a clip says which program it is from" { @(Clips) -contains "text | Copied from here | pwsh.exe" }
 
 [Win]::Press(0x11, 0x12, 0x56)  # Ctrl + Alt + V
 Until "Ctrl + Alt + V opens the window" { [Win]::Seen($app.Id) }
