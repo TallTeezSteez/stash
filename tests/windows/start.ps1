@@ -1,7 +1,7 @@
 # Uses Stash on a real Windows, with a history of its own: copies a few things, opens the window
 # with its key, searches, and pastes into another program. Takes pictures on the way. Fails if any
 # of it doesn't work.
-param([string]$Exe, [string]$Out = "shots", [switch]$PrintPictures)
+param([string]$Exe, [string]$Out = "shots")
 $ErrorActionPreference = "Stop"
 Add-Type -AssemblyName System.Windows.Forms, System.Drawing
 Add-Type @"
@@ -56,10 +56,6 @@ function Shot($name) {
     $file = Join-Path $Out "$name.jpg"
     $bmp.Save($file, [System.Drawing.Imaging.ImageFormat]::Jpeg)
     $g.Dispose(); $bmp.Dispose()
-    if ($PrintPictures) {
-        $text = [Convert]::ToBase64String([IO.File]::ReadAllBytes($file))
-        for ($i = 0; $i -lt $text.Length; $i += 4000) { Write-Host "PICTURE $name $($text.Substring($i, [Math]::Min(4000, $text.Length - $i)))" }
-    }
 }
 function Fail($why) { Shot "failed"; Get-Content $log; if ($app -and -not $app.HasExited) { Stop-Process -Id $app.Id -Force }; throw $why }
 function Until($what, [scriptblock]$test) {

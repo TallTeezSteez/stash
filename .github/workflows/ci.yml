@@ -28,7 +28,7 @@ jobs:
         run: cargo build -p stash --release --features tauri/custom-protocol
       - name: Use it, copying, searching and pasting
         shell: pwsh
-        run: tests/windows/start.ps1 -Exe target/release/stash.exe -Out shots -PrintPictures
+        run: tests/windows/start.ps1 -Exe target/release/stash.exe -Out shots
       - uses: actions/upload-artifact@v7
         if: always()
         with:
