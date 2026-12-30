@@ -1,0 +1,35 @@
+name: Try the install command
+on:
+  push:
+    branches: [try-install]
+permissions:
+  contents: read
+jobs:
+  try:
+    runs-on: windows-2025
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - name: Ditto is installed and running
+        shell: powershell
+        run: |
+          winget install -e --id Ditto.Ditto --silent --accept-source-agreements --accept-package-agreements
+          $d = Get-ChildItem "$env:ProgramFiles\Ditto\Ditto.exe","${env:ProgramFiles(x86)}\Ditto\Ditto.exe","$env:LOCALAPPDATA\Programs\Ditto\Ditto.exe" -ErrorAction SilentlyContinue | Select-Object -First 1
+          "found: $d"
+          if (-not $d) { throw "no Ditto to try it with" }
+          Start-Process $d.FullName; Start-Sleep 5
+          Get-Process Ditto | Format-Table Id, Path
+      - name: The command
+        shell: powershell
+        run: ./tests/windows/try.ps1
+      - name: Ditto is gone and Stash runs
+        shell: powershell
+        run: |
+          Start-Sleep 10
+          Get-Process stash | Format-Table Id, Path
+          if (Get-Process Ditto -ErrorAction SilentlyContinue) { throw "Ditto still runs" }
+          $left = Get-ItemProperty HKLM:\Software\Microsoft\Windows\CurrentVersion\Uninstall\*, HKLM:\Software\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall\*, HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\* -ErrorAction SilentlyContinue | Where-Object { $_.DisplayName -match '^(Ditto|Stash)' }
+          $left | Format-Table DisplayName, DisplayVersion
+          if ($left.DisplayName -match '^Ditto') { throw "Ditto is still installed" }
+          if (-not ($left.DisplayName -match '^Stash')) { throw "Stash is not installed" }
+          Get-Content "$env:APPDATA\*tash*\settings.json" -ErrorAction SilentlyContinue | Select-String "hotkey_activate"
