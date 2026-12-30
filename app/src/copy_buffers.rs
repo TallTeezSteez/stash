@@ -136,7 +136,7 @@ impl Host for AppHost {
     /// a copy, the delay before the clipboard is put back) is counted from then.
     fn send_keystroke(&mut self, keystroke: BufferAction) -> HostResult<()> {
         // Ditto releases the keys of the hot key itself (`AllKeysUp`); here they are waited for,
-        // as for every other keystroke Ditto-RS sends.
+        // as for every other keystroke Stash sends.
         if !input::wait_for_modifiers_released(MODIFIER_WAIT) {
             log::debug!("modifier keys still held; sending the keystroke anyway");
         }

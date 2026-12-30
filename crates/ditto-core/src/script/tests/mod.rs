@@ -51,7 +51,7 @@ fn run_text(source: &str, text: &str) -> Ran {
     run_clip(source, text_clip(text))
 }
 
-/// A clip with every format Ditto-RS keeps.
+/// A clip with every format Stash keeps.
 fn rich() -> ScriptClip {
     let content = ClipContent::from_text("Hello, World")
         .with(formats::HTML, b"<b>Hello</b>, World".to_vec())

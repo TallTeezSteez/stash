@@ -246,6 +246,6 @@
   }
 
   init().catch((e) => {
-    document.body.textContent = t('Ditto-RS could not start its window: {error}', { error: e });
+    document.body.textContent = t('Stash could not start its window: {error}', { error: e });
   });
 })();

@@ -1,12 +1,12 @@
 //! Ditto's `clip` object: what a script may ask about a clip and do to it
-//! (DittoChaiScript.cpp), over Ditto-RS's portable clip formats.
+//! (DittoChaiScript.cpp), over Stash's portable clip formats.
 //!
 //! # Format names
 //!
 //! Ditto's functions take Windows clipboard format names. They are mapped onto the formats
-//! Ditto-RS keeps, so that a script written for Ditto works unchanged ([`FORMAT_NAMES`]):
+//! Stash keeps, so that a script written for Ditto works unchanged ([`FORMAT_NAMES`]):
 //!
-//! | In a script                         | Ditto-RS format | Bytes for `GetClipSize` / `GetClipMD5`                         |
+//! | In a script                         | Stash format | Bytes for `GetClipSize` / `GetClipMD5`                         |
 //! |-------------------------------------|-----------------|----------------------------------------------------------------|
 //! | `CF_UNICODETEXT`                    | `text`          | the text in UTF-16, low byte first, with its closing zero       |
 //! | `CF_TEXT`                           | `text`          | the text in Windows-1252 (`?` for other characters), closing zero |
@@ -15,12 +15,12 @@
 //! | `PNG`                               | `png`           | the PNG file                                                   |
 //! | `CF_DIB`                            | `png`           | size: the picture as a 32-bit bitmap; MD5: the PNG file        |
 //! | `CF_HDROP`                          | `files`         | a `DROPFILES` block with the paths in UTF-16                   |
-//! | `text`, `html`, `rtf`, `png`, `files` | themselves    | exactly what Ditto-RS stores                                   |
+//! | `text`, `html`, `rtf`, `png`, `files` | themselves    | exactly what Stash stores                                   |
 //! | any other                           | the custom format of that name | its bytes, as they were on the clipboard        |
 //!
 //! Windows keeps text twice, as `CF_TEXT` and `CF_UNICODETEXT`, and Ditto's scripts can tell
 //! the two apart: `RemoveFormat("CF_TEXT")` leaves the Unicode text, `SetAsciiString` leaves
-//! only `CF_TEXT`. Ditto-RS has one text, so a clip remembers which of the two names it
+//! only `CF_TEXT`. Stash has one text, so a clip remembers which of the two names it
 //! answers to; the text itself goes when both are removed. A picture is different: `CF_DIB`
 //! and `PNG` are two names for the one picture, and removing either removes it, because a
 //! script that removes `CF_DIB` means the picture to go.
@@ -61,7 +61,7 @@ pub(crate) const FUNCTIONS: [&str; 16] = [
     "DescriptionReplaceRegex",
 ];
 
-/// The format names a script can use: (name in a script, Ditto-RS format).
+/// The format names a script can use: (name in a script, Stash format).
 pub const FORMAT_NAMES: [(&str, &str); 12] = [
     ("CF_UNICODETEXT", formats::TEXT),
     ("CF_TEXT", formats::TEXT),
@@ -96,9 +96,9 @@ const OTHER: [&str; 4] = [formats::HTML, formats::RTF, formats::PNG, formats::FI
 enum Target {
     AnsiText,
     UnicodeText,
-    /// Ditto-RS's own name: the text under both Windows names.
+    /// Stash's own name: the text under both Windows names.
     Text,
-    /// A format other than text, by its place in [`OTHER`], under Ditto-RS's own name.
+    /// A format other than text, by its place in [`OTHER`], under Stash's own name.
     Other(usize),
     Dib,
     Hdrop,

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Ditto-RS</title>
+  <title>Stash</title>
   <link rel="stylesheet" href="common.css">
   <link rel="stylesheet" href="popup.css">
   <link rel="stylesheet" href="qr.css">
@@ -29,14 +29,15 @@
       <button id="pin-button" class="icon-button" title="Keep this window open (Ctrl+Space)" data-i18n-title aria-pressed="false"></button>
       <button id="menu-button" class="icon-button" title="Menu" data-i18n-title aria-haspopup="menu"></button>
     </header>
-    <div id="banner" class="banner" hidden></div>
-    <main id="list" class="list" role="listbox" aria-label="Clips" data-i18n-aria-label aria-multiselectable="true"></main>
-    <div id="empty" class="empty" hidden></div>
-    <footer class="searchbar">
+    <div class="searchbar" role="search">
       <span class="search-icon" aria-hidden="true"></span>
       <input id="search" type="text" placeholder="Type to search" data-i18n-placeholder spellcheck="false" autocomplete="off" aria-label="Search clips" data-i18n-aria-label>
       <button id="mode-button" class="mode-button" title="Search mode (click to change)" data-i18n-title></button>
-    </footer>
+    </div>
+    <nav id="filters" class="filters"></nav>
+    <div id="banner" class="banner" hidden></div>
+    <main id="list" class="list" role="listbox" aria-label="Clips" data-i18n-aria-label aria-multiselectable="true"></main>
+    <div id="empty" class="empty" hidden></div>
     <section id="preview" class="preview" hidden aria-label="Clip preview" data-i18n-aria-label>
       <div class="preview-head">
         <div id="preview-tabs" class="tabs" role="tablist"></div>

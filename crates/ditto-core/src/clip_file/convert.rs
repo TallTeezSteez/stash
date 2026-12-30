@@ -37,7 +37,7 @@ pub(super) fn to_file(content: &ClipContent) -> Vec<FileFormat> {
     out
 }
 
-/// The clip that a Ditto (or a Ditto-RS) exported, and what of it could not be used. The content
+/// The clip that a Ditto (or a Stash) exported, and what of it could not be used. The content
 /// is empty when nothing could.
 pub(super) fn from_file(mut formats: Vec<FileFormat>) -> (ClipContent, Vec<String>) {
     let mut files = Vec::new();

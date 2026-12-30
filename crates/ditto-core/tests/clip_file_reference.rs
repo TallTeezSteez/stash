@@ -183,8 +183,8 @@ fn a_file_written_here_holds_what_ditto_would_have_in_it() {
 #[test]
 #[ignore = "writes files for Ditto's own code to read: see tools/dto-reference/check.sh"]
 fn write_a_file_for_dittos_code_to_read() {
-    let out = PathBuf::from(std::env::var_os("DITTO_RS_DTO_REFERENCE_OUT").expect("DITTO_RS_DTO_REFERENCE_OUT names the folder"));
+    let out = PathBuf::from(std::env::var_os("STASH_DTO_REFERENCE_OUT").expect("STASH_DTO_REFERENCE_OUT names the folder"));
     std::fs::create_dir_all(&out).unwrap();
-    let expected = write(&out.join("from-ditto-rs.dto"));
-    std::fs::write(out.join("from-ditto-rs.expected.txt"), expected).unwrap();
+    let expected = write(&out.join("from-stash.dto"));
+    std::fs::write(out.join("from-stash.expected.txt"), expected).unwrap();
 }

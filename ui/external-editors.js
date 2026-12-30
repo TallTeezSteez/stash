@@ -34,7 +34,7 @@
       return row;
     }
 
-    const own = t('None: edit in Ditto-RS');
+    const own = t('None: edit in Stash');
     const seconds = { min: 0, max: 3600, suffix: t('seconds') };
     return section(
       t('Edit Clip'),

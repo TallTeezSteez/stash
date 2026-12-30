@@ -3,12 +3,12 @@ resolver = "3"
 members = ["crates/ditto-core", "crates/ditto-platform", "app"]
 
 [workspace.package]
-version = "0.7.0"
+version = "1.0.0"
 edition = "2024"
-rust-version = "1.85"
-authors = ["Ditto-RS contributors"]
+rust-version = "1.95"
+authors = ["Ditto-RS contributors", "Stash contributors"]
 license = "GPL-3.0-or-later"
-repository = "https://github.com/krynv/ditto-rs"
+repository = "https://github.com/TallTeezSteez/stash"
 
 [workspace.dependencies]
 ditto-core = { path = "crates/ditto-core", default-features = false }

@@ -13,7 +13,7 @@
         "es",
         "he"
       ],
-      "reason": "Ditto's \"Save\" is the button of its clip editor, and these three files say \"save the clip\". Ditto-RS also uses \"Save\" for the options and for a clip's properties."
+      "reason": "Ditto's \"Save\" is the button of its clip editor, and these three files say \"save the clip\". Stash also uses \"Save\" for the options and for a clip's properties."
     },
     {
       "source": "Show indicator a clip has been pasted",
@@ -352,7 +352,7 @@
         "hu",
         "hr"
       ],
-      "reason": "Two files tell the reader to separate with semicolons and one with slashes. Ditto and Ditto-RS read a list separated by commas: such a list would not work."
+      "reason": "Two files tell the reader to separate with semicolons and one with slashes. Ditto and Stash read a list separated by commas: such a list would not work."
     },
     {
       "source": "If you are receiving clips from computers where your network password does not match, enter additional network passwords separated by commas.",
@@ -360,7 +360,7 @@
         "fi",
         "hr"
       ],
-      "reason": "One file tells the reader to separate with semicolons and one with slashes. Ditto and Ditto-RS read a list separated by commas: such a list would not work."
+      "reason": "One file tells the reader to separate with semicolons and one with slashes. Ditto and Stash read a list separated by commas: such a list would not work."
     },
     {
       "source": "Send To",
@@ -1815,7 +1815,7 @@
         "da",
         "fa"
       ],
-      "reason": "da: says \"Deactivate Ditto\": another program's name and not what is done. fa: says \"from the clipboard of Windows\", where Ditto-RS runs on macOS and Linux too."
+      "reason": "da: says \"Deactivate Ditto\": another program's name and not what is done. fa: says \"from the clipboard of Windows\", where Stash runs on macOS and Linux too."
     }
   ],
   "not_from": [

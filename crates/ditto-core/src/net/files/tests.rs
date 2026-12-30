@@ -198,7 +198,7 @@ fn serve_while(patience: usize, files: &[String], bytes: Vec<u8>) -> (Result<Rec
     (outcome, keeper, pipe.output)
 }
 
-/// A request as a Ditto client makes it: without the mark of a Ditto-RS.
+/// A request as a Ditto client makes it: without the mark of a Stash.
 fn ditto_request(files: &[String]) -> Vec<u8> {
     let hdrop = crypto::encrypt(&to_hdrop(files), PASSWORD, ROUNDS).unwrap();
     let mut info = SendInfo { description: CF_HDROP.into(), parameter1: hdrop.len() as i32, ..SendInfo::new(SendType::DataStart) };
@@ -769,7 +769,7 @@ fn one_connection_cannot_ask_for_ever() {
     assert!(matches!(outcome, Err(NetError::Protocol(_))) && keeper.asked.is_empty());
 }
 
-// ---- between two Ditto-RS ----------------------------------------------------------------------------------
+// ---- between two Stash ----------------------------------------------------------------------------------
 
 #[test]
 fn between_two_ditto_rs_the_files_are_encrypted() {

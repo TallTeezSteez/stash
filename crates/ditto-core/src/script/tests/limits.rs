@@ -409,7 +409,7 @@ fn there_is_nothing_to_reach_the_machine_with() {
     // ChaiScript's own doors to other code and to the engine are closed, and say so.
     for name in ["eval", "eval_file", "use", "load_module", "dump_system", "dump_object", "get_functions", "get_objects", "call_exists", "set_state", "get_state", "set_locals", "get_locals", "set_global"] {
         let error = fails(&format!("{name}(\"x\")"));
-        assert!(error.message.contains("part of ChaiScript but not of Ditto-RS scripts"), "{name}\n=> {error}");
+        assert!(error.message.contains("part of ChaiScript but not of Stash scripts"), "{name}\n=> {error}");
         assert_eq!(show(&format!("function_exists(\"{name}\")")), "false", "{name}");
     }
     // Every function there is, by name: none of them is about anything but values and the clip.

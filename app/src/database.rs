@@ -193,7 +193,7 @@ struct Ready {
 
 const INVALID: &str = mark("Invalid Database");
 const DITTOS: &str = mark("This is a database of Ditto. “Import Ditto Database…” brings its clips over.");
-const NEWER: &str = mark("{path} was made by a newer version of Ditto-RS.");
+const NEWER: &str = mark("{path} was made by a newer version of Stash.");
 const MISSING: &str = mark("The database {path} does not exist.");
 const RAISED: &str = mark("“Maximum number of saved copies” is {count} now, so that none of its clips are deleted.");
 const NO_EXPIRY: &str = mark("“Paste entries expire after” is off now, so that none of its clips are deleted.");
@@ -301,7 +301,7 @@ pub fn database_move(app: AppHandle, path: String, how: How) -> CmdResult<Moved>
 #[tauri::command(rename_all = "snake_case")]
 pub async fn database_browse(app: AppHandle) -> CmdResult<Option<String>> {
     let tr = crate::i18n::translator(&app);
-    let Some(file) = app.dialog().file().set_title(tr.t("Open Database")).add_filter(tr.t("Ditto-RS Databases"), &["db"]).blocking_pick_file() else {
+    let Some(file) = app.dialog().file().set_title(tr.t("Open Database")).add_filter(tr.t("Stash Databases"), &["db"]).blocking_pick_file() else {
         return Ok(None);
     };
     Ok(Some(file.into_path().map_err(|e| e.to_string())?.display().to_string()))
@@ -344,7 +344,7 @@ fn ask_and_back_up(app: &AppHandle) -> Option<Outcome> {
     if is_waiting(app) {
         return Some(outcome(Err(tr.t(NOT_OPEN).into())));
     }
-    let name = format!("Ditto-RS {}.{BACKUP_EXTENSION}", chrono::Local::now().format("%Y-%m-%d %H-%M"));
+    let name = format!("Stash {}.{BACKUP_EXTENSION}", chrono::Local::now().format("%Y-%m-%d %H-%M"));
     let mut dialog = app.dialog().file().set_title(tr.t("Backup Database")).set_file_name(name).add_filter(tr.t("Ditto database backups (.zdb)"), &[BACKUP_EXTENSION]);
     if let Some(dir) = backups_dir(app) {
         dialog = dialog.set_directory(dir);
@@ -404,7 +404,7 @@ fn for_the_window(window: &WebviewWindow, outcome: Outcome) -> Option<Outcome> {
 
 fn message_box(app: &AppHandle, outcome: &Outcome) {
     let kind = if outcome.error { MessageDialogKind::Error } else { MessageDialogKind::Info };
-    app.dialog().message(&outcome.text).title("Ditto-RS").kind(kind).show(|_| {});
+    app.dialog().message(&outcome.text).title("Stash").kind(kind).show(|_| {});
 }
 
 /// Ditto "Backup Database".

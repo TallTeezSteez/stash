@@ -262,7 +262,7 @@ pub fn on_hotkey(app: &AppHandle, action: HotkeyAction) {
 
 /// Send the copy keystroke to the program in front (Ditto: `ExternalWindowTracker::SendCopy`).
 /// Ditto releases the keys of the hotkey itself; here they are waited for, as for every other
-/// keystroke that Ditto-RS sends. `before` is done right before it.
+/// keystroke that Stash sends. `before` is done right before it.
 fn send_copy(app: &AppHandle, before: impl FnOnce()) -> bool {
     if !input::wait_for_modifiers_released(MODIFIER_WAIT) {
         log::debug!("modifier keys still held; copying anyway");
@@ -557,8 +557,8 @@ mod tests {
     fn the_four_of_the_options_have_dittos_names() {
         let settings = with(HotkeyExtras { activate_2: "F9".into(), copy_and_save_clipboard: "F11".into(), ..Default::default() });
         assert_eq!(global_hotkeys(&settings, &Translator::new("en")), [
-            ("F9".to_string(), HotkeyAction::ShowPopup, "Open Ditto-RS".to_string()),
-            (String::new(), HotkeyAction::ShowPopup, "Open Ditto-RS".to_string()),
+            ("F9".to_string(), HotkeyAction::ShowPopup, "Open Stash".to_string()),
+            (String::new(), HotkeyAction::ShowPopup, "Open Stash".to_string()),
             (String::new(), HotkeyAction::SaveClipboard, "Save Current Clipboard".to_string()),
             ("F11".to_string(), HotkeyAction::CopyAndSaveClipboard, "Copy And Save Current Clipboard".to_string()),
         ]);
@@ -570,8 +570,8 @@ mod tests {
     fn a_hotkey_that_cannot_be_read_is_refused_with_its_name() {
         let bad = || "Ctrl+NoSuchKey".to_string();
         for (more, name) in [
-            (HotkeyExtras { activate_2: bad(), ..Default::default() }, "Open Ditto-RS"),
-            (HotkeyExtras { activate_3: bad(), ..Default::default() }, "Open Ditto-RS"),
+            (HotkeyExtras { activate_2: bad(), ..Default::default() }, "Open Stash"),
+            (HotkeyExtras { activate_3: bad(), ..Default::default() }, "Open Stash"),
             (HotkeyExtras { save_clipboard: bad(), ..Default::default() }, "Save Current Clipboard"),
             (HotkeyExtras { copy_and_save_clipboard: bad(), ..Default::default() }, "Copy And Save Current Clipboard"),
         ] {
@@ -662,7 +662,7 @@ mod tests {
         let (store, clip, group) = history();
         let entry = |label: &str, accelerator: &str, action, registered| Listed { label: label.into(), accelerator: accelerator.into(), action, registered };
         let listed = [
-            entry("Open Ditto-RS", "Ctrl+Backquote", HotkeyAction::ShowPopup, true),
+            entry("Open Stash", "Ctrl+Backquote", HotkeyAction::ShowPopup, true),
             entry("Position 1", "Ctrl+Alt+Digit1", HotkeyAction::PastePosition(0), false),
             entry("Clip 1", "F8", HotkeyAction::PasteClip(clip), true),
             entry("Group: Work", "F9", HotkeyAction::OpenGroup(group), true),
@@ -672,7 +672,7 @@ mod tests {
         let shown: Vec<(String, String, bool)> = rows(&store, &tr, &listed).into_iter().map(|r| (r.description, r.accelerator, r.registered)).collect();
         let row = |description: &str, accelerator: &str, registered| (description.to_string(), accelerator.to_string(), registered);
         assert_eq!(shown, vec![
-            row("Open Ditto-RS", "Ctrl+Backquote", true),
+            row("Open Stash", "Ctrl+Backquote", true),
             row("Position 1", "Ctrl+Alt+Digit1", false),
             row("(Clip) Best regards, Alex", "F8", true),
             row("(Clip) Work", "F9", true),

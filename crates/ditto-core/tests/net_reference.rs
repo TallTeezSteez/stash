@@ -378,7 +378,7 @@ fn files_are_asked_for_record_for_record_like_a_ditto_client_does() {
     let (mut ours, dittos) = (readable(&written), readable(fixture!("files_question.stream")));
     assert_eq!(dittos.len(), 5);
     // The one difference: a mark in bytes that are zero in everything Ditto sends, and that it
-    // does not look at. It says that this is a Ditto-RS, which takes files encrypted.
+    // does not look at. It says that this is a Stash, which takes files encrypted.
     let (request, _) = ours.last_mut().unwrap();
     assert!(files::asks_for_encryption(request));
     request.extra = [0; 15];
@@ -447,14 +447,14 @@ mod conversion {
 
     /// The other direction with fresh random bytes, for `tools/net-reference/check.sh`: every
     /// message, and a connection of clips as the app sends them, are written to the folder
-    /// named by `DITTO_RS_NET_REFERENCE_OUT`, where the harness built from Ditto's code reads
+    /// named by `STASH_NET_REFERENCE_OUT`, where the harness built from Ditto's code reads
     /// them. `session_app.rust.expected.txt` is what its receiving side has to report.
     #[test]
     #[ignore = "writes files for tools/net-reference/check.sh"]
     fn write_messages_for_dittos_code_to_read() {
         use sha2::{Digest, Sha256};
         let hex = |bytes: &[u8]| bytes.iter().map(|b| format!("{b:02x}")).collect::<String>();
-        let dir = std::path::PathBuf::from(std::env::var_os("DITTO_RS_NET_REFERENCE_OUT").expect("set DITTO_RS_NET_REFERENCE_OUT to a folder to write to"));
+        let dir = std::path::PathBuf::from(std::env::var_os("STASH_NET_REFERENCE_OUT").expect("set STASH_NET_REFERENCE_OUT to a folder to write to"));
         std::fs::create_dir_all(&dir).unwrap();
         for (name, plain, _) in MESSAGES {
             let (password, _) = recipe(name);
@@ -464,7 +464,7 @@ mod conversion {
         let clips = [
             ("Bold é", true, ClipContent::from_text("Bold é").with(formats::HTML, "<b>Bold</b> é".as_bytes().to_vec()).with(formats::RTF, b"{\\rtf1\\ansi{\\b Bold} \\'e9}".to_vec())),
             ("Image 2 × 2", true, ClipContent::from_png(imaging::dib_to_png(IMAGE_DIB).unwrap())),
-            ("Hello from Ditto-RS\nand a second line", false, ClipContent::from_text("Hello from Ditto-RS\nand a second line")),
+            ("Hello from Stash\nand a second line", false, ClipContent::from_text("Hello from Stash\nand a second line")),
         ];
         let identity = Identity { computer_name: wire::computer_name("Alexs-MacBook-Pro.local"), ip: "192.168.1.42".into(), respond_port: wire::respond_port(23443, 23443) };
         let mut sender = Sender::new(Vec::new(), "LetMeIn", identity).unwrap();

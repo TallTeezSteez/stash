@@ -65,7 +65,7 @@
       el('p', 'hint', t('Of copied files only the list is sent. The files themselves are fetched from the other computer when the clip is pasted.')),
       group,
       el('p', 'hint', t('Host Name: they are requested from the friend under the name or address in the list above, even if its address has changed since. IP Address: from the address the clip came from.')),
-      el('p', 'hint', t('Files are only exchanged while receiving is on and only with your friends and the computers you send clips to. A computer can fetch the files of a clip that was sent to it for as long as the clip is in the history. Between two computers with Ditto-RS the files travel encrypted. To and from Ditto itself they do not, because that is how Ditto sends them.')),
+      el('p', 'hint', t('Files are only exchanged while receiving is on and only with your friends and the computers you send clips to. A computer can fetch the files of a clip that was sent to it for as long as the clip is in the history. Between two computers with Stash the files travel encrypted. To and from Ditto itself they do not, because that is how Ditto sends them.')),
     );
   }
 

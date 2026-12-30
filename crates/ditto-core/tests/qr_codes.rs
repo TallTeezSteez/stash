@@ -90,7 +90,7 @@ fn clips_that_cannot_be_shown_say_why() {
     assert_eq!(scan(&picture_of(&store, listed).unwrap()), "/tmp/a.txt");
 
     // The longest text that fits, and one byte more.
-    let most = "Ditto-RS ".repeat(142)[..qr::MAX_BYTES].to_string();
+    let most = "Stash ".repeat(213)[..qr::MAX_BYTES].to_string();
     let fits = add(&mut store, ClipContent::from_text(most.clone()));
     assert_eq!(scan(&picture_of(&store, fits).unwrap()), most);
     let too_long = add(&mut store, ClipContent::from_text(format!("{most}!")));

@@ -108,7 +108,7 @@ const RICH_TEXT: &str = mark("Rich text (RTF)");
 const IMAGES: &str = mark("Images");
 const FILE_LISTS: &str = mark("File lists");
 
-/// The tick boxes that save what Ditto-RS has names of its own for ([`formats::ALL`]): no other
+/// The tick boxes that save what Stash has names of its own for ([`formats::ALL`]): no other
 /// format can be stored under them.
 const CANONICAL: [(&str, &str); 5] = [(formats::TEXT, PLAIN_TEXT), (formats::HTML, HTML), (formats::RTF, RICH_TEXT), (formats::PNG, IMAGES), (formats::FILES, FILE_LISTS)];
 
@@ -289,7 +289,7 @@ const MARKS: [&str; 11] = [
 ];
 
 /// What clipboard programs use among themselves: Ditto's private formats (CP_Main.cpp), the
-/// mark on everything Ditto-RS writes and its list of files on another computer.
+/// mark on everything Stash writes and its list of files on another computer.
 const INTERNAL: [&str; 6] =
     ["Ditto Ping Format", "Ditto Delay Saving Data", crate::net::remote::REMOTE_CF_HDROP, "Ditto File Data", "org.dittors.self", crate::net::remote::FORMAT];
 
@@ -552,7 +552,7 @@ pub fn choices(system: System, names: impl IntoIterator<Item = impl AsRef<str>>,
 
 // ---- the custom formats of a clip -----------------------------------------------------------------
 
-/// Whether a format of a clip is a custom one. (Those Ditto-RS has names of its own for are
+/// Whether a format of a clip is a custom one. (Those Stash has names of its own for are
 /// not, and neither are the few that are never kept.)
 pub fn is_custom(name: &str) -> bool {
     clean(name).is_ok_and(|cleaned| cleaned == name)
@@ -736,7 +736,7 @@ mod tests {
         for (name, expected) in [("text/plain", "Plain text"), ("text/plain;charset=utf-8", "Plain text"), ("TEXT/PLAIN; charset=x", "Plain text"), ("text/html", "HTML"), ("text/rtf", "Rich text (RTF)"), ("image/png", "Images"), ("text/uri-list", "File lists")] {
             assert_eq!(tick_box(System::Linux, name), expected, "{name}");
         }
-        // Ditto-RS's own names for them can be nobody else's, in any spelling.
+        // Stash's own names for them can be nobody else's, in any spelling.
         for system in System::ALL {
             for (name, expected) in CANONICAL {
                 assert_eq!(tick_box(system, name), expected);

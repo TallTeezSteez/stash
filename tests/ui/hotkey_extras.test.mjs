@@ -591,9 +591,9 @@ async function list(hotkeys, { answer = {}, ...options } = {}) {
 }
 
 test('the list says what each is for, its keys and whether it could be registered', async () => {
-  const hotkeys = [{ description: 'Open Ditto-RS', accelerator: 'Ctrl+Backquote', registered: true }, { description: '(Clip) Best regards', accelerator: 'Ctrl+Alt+Digit1', registered: false }];
+  const hotkeys = [{ description: 'Open Stash', accelerator: 'Ctrl+Backquote', registered: true }, { description: '(Clip) Best regards', accelerator: 'Ctrl+Alt+Digit1', registered: false }];
   const p = await list(hotkeys);
-  assert.deepEqual(p.rows(), [['Description', 'Hot Key', 'Registered'], ['Open Ditto-RS', 'Ctrl+`', 'Yes'], ['(Clip) Best regards', 'Ctrl+Alt+1', 'Error']]);
+  assert.deepEqual(p.rows(), [['Description', 'Hot Key', 'Registered'], ['Open Stash', 'Ctrl+`', 'Yes'], ['(Clip) Best regards', 'Ctrl+Alt+1', 'Error']]);
   assert.deepEqual(p.document.body.querySelectorAll('th').map((h) => h.scope), ['col', 'col', 'col']);
   assert.equal(p.document.activeElement, p.document.getElementById('close'));
   // It follows what is changed elsewhere.
@@ -1103,7 +1103,7 @@ test('the rows of the Keyboard page are in Ditto\'s order', () => {
     const [saved, draft] = [{ hotkeys_more: given }, { hotkeys_more: clone(given ?? null) }];
     const rows = hotkeyExtras.optionRows({ saved, draft, hotkey: (path, label) => `${label} | ${path}`, number: (path, label, options) => `${label} | ${path} | ${options.min} ${options.max}` });
     assert.deepEqual(rows, {
-      activate: ['Open Ditto-RS | hotkeys_more.activate_2', 'Open Ditto-RS | hotkeys_more.activate_3'],
+      activate: ['Open Stash | hotkeys_more.activate_2', 'Open Stash | hotkeys_more.activate_3'],
       save: ['Save Current Clipboard | hotkeys_more.save_clipboard', 'Copy And Save Current Clipboard | hotkeys_more.copy_and_save_clipboard', 'Copy and save clipboard delay (ms) | hotkeys_more.copy_and_save_delay_ms | 0 60000'],
     });
     assert.deepEqual(saved, draft);

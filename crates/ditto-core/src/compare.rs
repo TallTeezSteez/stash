@@ -2,7 +2,7 @@
 //!
 //! Ditto compares two clips by saving the text of each to a file and starting a diff program
 //! with the two files: the one named in its options, or the first of a list of well-known
-//! Windows programs that it finds installed, or else the WinMerge download page. Ditto-RS
+//! Windows programs that it finds installed, or else the WinMerge download page. Stash
 //! compares in its own window by default ([`crate::diff`]), which needs nothing installed on
 //! any system. A diff program named in the options ([`CompareSettings::diff_app`]) is used
 //! instead, the way Ditto uses it; that is what this module does:
@@ -32,7 +32,7 @@ use crate::{Error, Result};
 #[serde(default)]
 pub struct CompareSettings {
     /// "Diff application path" (Ditto `DiffApp`, empty by default): the program that is given
-    /// the two clips as files. Empty: compare in Ditto-RS's own window. (Ditto, having no
+    /// the two clips as files. Empty: compare in Stash's own window. (Ditto, having no
     /// window of its own, then looks for a diff program in the usual Windows folders.)
     pub diff_app: String,
     /// "Diff save compare files as utf8" (Ditto `PreferUtf8ForCompare` = TRUE). Off: the files
@@ -57,7 +57,7 @@ impl CompareSettings {
         }
     }
 
-    /// Whether clips are compared in Ditto-RS's own window.
+    /// Whether clips are compared in Stash's own window.
     pub fn built_in(&self) -> bool {
         self.diff_app.trim().is_empty()
     }

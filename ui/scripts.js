@@ -62,7 +62,7 @@
     return `${hex(8)}-${hex(4)}-4${hex(3)}-${'89ab'[Math.floor(Math.random() * 4)]}${hex(3)}-${hex(12)}`;
   }
 
-  /** A backend command that may be missing (an older Ditto-RS, the website's demo). */
+  /** A backend command that may be missing (an older Stash, the website's demo). */
   async function ask(command, args) {
     try {
       return { ok: true, value: await invoke(command, args) };
@@ -121,7 +121,7 @@
   function page(ctx) {
     const root = el('div', 'scripts');
     const stored = ctx.draft.scripts;
-    // Settings from an older Ditto-RS have no scripts; nothing is written back until one is made.
+    // Settings from an older Stash have no scripts; nothing is written back until one is made.
     const scripts = stored && typeof stored === 'object' ? stored : { on_copy: [], on_paste: [] };
     for (const key of Object.keys(LISTS)) if (!Array.isArray(scripts[key])) scripts[key] = [];
     const commit = () => ctx.changed('scripts', scripts);
@@ -466,7 +466,7 @@
       box.dataset.last = script.guid;
       const last = view.status[script.guid];
       if (!last) {
-        box.append(el('p', 'hint', t('This script has not run since Ditto-RS started.')));
+        box.append(el('p', 'hint', t('This script has not run since Stash started.')));
         return box;
       }
       const paste = last.on === 'paste';
@@ -494,7 +494,7 @@
         return;
       }
       if (!report || report.problem) {
-        out.append(el('p', 'script-bad', t('The script could not be tried: {problem}', { problem: report ? report.problem : t('this version of Ditto-RS does not run scripts') })));
+        out.append(el('p', 'script-bad', t('The script could not be tried: {problem}', { problem: report ? report.problem : t('this version of Stash does not run scripts') })));
         return;
       }
       const paste = view.list === 'on_paste';
@@ -605,7 +605,7 @@
       box.append(summary);
       const reference = view.reference;
       if (!reference) {
-        box.append(el('p', 'hint', reference === null ? t('This version of Ditto-RS has no reference for scripts.') : t('Loading…')));
+        box.append(el('p', 'hint', reference === null ? t('This version of Stash has no reference for scripts.') : t('Loading…')));
         return box;
       }
       box.append(el('p', 'hint', t('Scripts are written in ChaiScript (chaiscript.com), the language of Ditto\'s own scripts. Scripts made for Ditto run here too, apart from a few seldom used parts of the language. Ditto\'s examples are at github.com/sabrogden/Ditto/wiki/Scripting.')));

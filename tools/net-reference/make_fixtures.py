@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Make the reference files for Ditto-RS's network tests with Ditto's own code.
+"""Make the reference files for Stash's network tests with Ditto's own code.
 
 Run as:  python3 make_fixtures.py <harness> <output folder>
 

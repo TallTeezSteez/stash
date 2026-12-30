@@ -1,4 +1,4 @@
-//! Command-line interface. Without arguments the GUI starts (or, if Ditto-RS is already
+//! Command-line interface. Without arguments the GUI starts (or, if Stash is already
 //! running, the existing instance opens its quick-paste window).
 
 use std::path::PathBuf;
@@ -12,11 +12,11 @@ use crate::paths::Paths;
 use crate::popup;
 
 pub const USAGE: &str = "\
-Ditto-RS - a cross-platform clipboard manager re-creating Ditto
+Stash - a cross-platform clipboard manager re-creating Ditto
 
 USAGE:
-    ditto-rs [OPTIONS]
-    ditto-rs <FILE.dto>  Put the clips of an exported file on the clipboard
+    stash [OPTIONS]
+    stash <FILE.dto>  Put the clips of an exported file on the clipboard
 
 GUI OPTIONS:
     --show              Open the quick-paste window (also forwarded to a running instance)
@@ -34,7 +34,7 @@ DITTO'S SWITCHES (also as Ditto writes them: -open everywhere and /open on Windo
     --PlainTextPaste    Paste what is on the clipboard as plain text into the program in front
     --paste:<ID>        Paste the clip with this id into the program in front (a group's id opens it)
     --edit:<ID>         Edit the clip with this id (only its text while Shift is held)
-    They go to the running instance. Without one, --disconnect starts Ditto-RS disconnected and
+    They go to the running instance. Without one, --disconnect starts Stash disconnected and
     --connect starts it as it was when it last ran; the others do nothing.
 
 COMMANDS (no GUI):
@@ -46,10 +46,10 @@ COMMANDS (no GUI):
     -h, --help          Print this help
 
 ENVIRONMENT:
-    DITTO_RS_DATA_DIR   Store data in this folder instead of the default location
+    STASH_DATA_DIR   Store data in this folder instead of the default location
     RUST_LOG            Log filter, e.g. RUST_LOG=debug
 
-Under Wayland, global hotkeys cannot be registered by apps: bind `ditto-rs --show` to a
+Under Wayland, global hotkeys cannot be registered by apps: bind `stash --show` to a
 shortcut in your desktop's keyboard settings instead. `--PlainTextPaste` and `--paste:<ID>` can
 be bound in the same way.";
 
@@ -224,7 +224,7 @@ pub fn run(cmd: Command, paths: &Paths) -> i32 {
             0
         }
         Command::Version => {
-            println!("ditto-rs {}", env!("CARGO_PKG_VERSION"));
+            println!("stash {}", env!("CARGO_PKG_VERSION"));
             0
         }
         Command::Paths => {

@@ -7,7 +7,7 @@ import { makePage } from './fake-page.mjs';
 import { openPopup, tick } from './popup-page.mjs';
 
 const clone = (v) => JSON.parse(JSON.stringify(v));
-const OWN = '/home/me/.local/share/ditto-rs/history.db';
+const OWN = '/home/me/.local/share/stash/history.db';
 const viewer = { database_path: '', position: null, size: [300, 300], text_editor: '', rtf_editor: '', image_editor: '', save_delay_after_load_seconds: 3, save_delay_after_save_seconds: 3, update_description: true };
 
 /** The Database page of the options window. `program` answers what the window asks for. */
@@ -18,7 +18,7 @@ async function options({ settings = {}, info = {}, program = {}, found = {} } = 
       language: 'en', theme: 'light', font_size: 13, ui_zoom: 100, window_width: 420, window_height: 520, last_position: null, max_entries: 500, limit_entries: true, expire_entries: true, expire_days: 5,
       hotkey_activate: '', position_hotkeys: [], search_scopes: {}, quick_paste_keyboard: { keys: {}, double_keystroke_timeout_ms: 350 }, viewer: { ...viewer }, ...settings,
     },
-    info: { os: 'linux', version: '1', data_dir: '/home/me/.local/share/ditto-rs', db_path: OWN, database_problem: null, hotkey_problems: [], portable: false, can_paste: true, zoom_supported: true, ...info },
+    info: { os: 'linux', version: '1', data_dir: '/home/me/.local/share/stash', db_path: OWN, database_problem: null, hotkey_problems: [], portable: false, can_paste: true, zoom_supported: true, ...info },
   };
   if (settings.viewer) state.settings.viewer = { ...viewer, ...settings.viewer };
   const answers = {
@@ -81,8 +81,8 @@ test('the field shows where the history is, and nothing is changed by that', asy
   // With variables in it as it was typed, and what they come to below.
   o = await options({ settings: { viewer: { database_path: '$HOME/clips.db' } }, info: { db_path: '/home/me/clips.db' } });
   assert.deepEqual([o.field().value, o.hint(), o.dirty()], ['$HOME/clips.db', '/home/me/clips.db', false]);
-  o = await options({ settings: { viewer: { database_path: 'clips.db' } }, info: { db_path: '/home/me/.local/share/ditto-rs/clips.db' } });
-  assert.equal(o.field().value, '/home/me/.local/share/ditto-rs/clips.db');
+  o = await options({ settings: { viewer: { database_path: 'clips.db' } }, info: { db_path: '/home/me/.local/share/stash/clips.db' } });
+  assert.equal(o.field().value, '/home/me/.local/share/stash/clips.db');
 });
 
 test('a path that is typed is a change until it is what it was, or empty', async () => {
@@ -137,7 +137,7 @@ test('what is no history is not opened, and it is said why', async () => {
   for (const [found, said] of [
     ['invalid', 'Invalid Database'],
     ['dittos', 'This is a database of Ditto. “Import Ditto Database…” brings its clips over.'],
-    ['newer', '/x.db was made by a newer version of Ditto-RS.'],
+    ['newer', '/x.db was made by a newer version of Stash.'],
   ]) {
     const o = await options({ found: { '/x.db': found } });
     await o.type('/x.db');
@@ -166,7 +166,7 @@ test('other options are saved without a word about the history', async () => {
 
 test('the same place, typed another way, is no change', async () => {
   const o = await options({ program: { database_look: ({ path }) => ({ path, found: 'history', current: true, can_copy: true }) } });
-  await o.type('../ditto-rs/history.db');
+  await o.type('../stash/history.db');
   await o.save();
   assert.deepEqual([o.all('database_move'), o.status(), o.field().value], [[], 'Saved', OWN]);
 });
@@ -189,7 +189,7 @@ const WAITING = { settings: { viewer: { database_path: '/disk/clips.db' } }, inf
 test('a history that cannot be opened is named, and can be opened from there', async () => {
   const o = await options({ ...WAITING, found: { '/disk/clips.db': 'history' } });
   const note = o.pageEl.querySelector('.database-problem');
-  assert.match(note.textContent, /^Ditto-RS was unable to open its database, waiting until it can be opened\. Update the path in Options if needed\. Path: \/disk\/clips\.db/);
+  assert.match(note.textContent, /^Stash was unable to open its database, waiting until it can be opened\. Update the path in Options if needed\. Path: \/disk\/clips\.db/);
   assert.match(note.textContent, /unable to open database file/);
   await o.press('Open Database');
   assert.deepEqual(o.all('database_move'), [{ path: '/disk/clips.db', how: 'open' }]);
@@ -223,7 +223,7 @@ test('the quick-paste window says so as well', async () => {
   const p = await openPopup({ info: { database_problem: 'x', db_path: '/disk/clips.db' } });
   const banner = p.document.getElementById('banner');
   assert.equal(banner.hidden, false);
-  assert.match(banner.textContent, /^Ditto-RS was unable to open its database, .* Path: \/disk\/clips\.dbOptions…$/);
+  assert.match(banner.textContent, /^Stash was unable to open its database, .* Path: \/disk\/clips\.dbOptions…$/);
   await p.click(banner.querySelector('button'));
   assert.equal(p.all('open_settings').length, 1);
 });

@@ -1,6 +1,6 @@
 #!/bin/sh
-# The reference for Ditto-RS's network code: Ditto's own encryption and its CSendInfo class,
-# built into a small command-line harness, so that what Ditto-RS sends and receives can be
+# The reference for Stash's network code: Ditto's own encryption and its CSendInfo class,
+# built into a small command-line harness, so that what Stash sends and receives can be
 # compared with what Ditto's code makes of the same input.
 #
 #   tools/net-reference/build.sh <Ditto source folder> [build folder]
@@ -31,7 +31,7 @@
 # With the harness:
 #   make_fixtures.py   wrote crates/ditto-core/tests/fixtures/net (see tests/net_reference.rs)
 #   check.sh           makes the fixtures again and compares them with the ones in the
-#                      repository, lets Ditto's code read what Ditto-RS encrypts and sends,
+#                      repository, lets Ditto's code read what Stash encrypts and sends,
 #                      and lets the two exchange clips over 127.0.0.1
 #   layout.sh          prints how the Microsoft compiler lays out CSendInfo (32 and 64 bit)
 #

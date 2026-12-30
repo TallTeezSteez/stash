@@ -107,7 +107,7 @@ test('"Help" opens the help, which the demo of the website stands in for', async
   entry(await p.menu(), 'Help').action();
   await tick();
   assert.deepEqual(p.asked('open_help'), [{}]);
-  assert.ok(read('site/demo/mock.js').includes(' open_help: '));
+  assert.ok(read('tools/preview/mock.js').includes(' open_help: '));
 });
 
 test('the tray and the command line open a clip, or a new one, in the editor', async () => {
@@ -161,7 +161,7 @@ test('the options have Ditto\'s Advanced option of the message at start-up', asy
 
 // ---- the message beside the tray icon ---------------------------------------------------------------
 
-const STARTUP = 'Ditto-RS is running minimised, Ditto-RS can be opened by hot keys or by clicking the task tray icon';
+const STARTUP = 'Stash is running minimised, Stash can be opened by hot keys or by clicking the task tray icon';
 
 async function balloon(message) {
   const calls = [];
@@ -194,13 +194,13 @@ test('the message at start-up says what Ditto\'s says, is as high as it is and o
   assert.deepEqual(p.calls(), [['balloon_close', { number: 3 }]]);
   // It never has the keyboard: it says what it says to screen readers.
   assert.match(read('ui/balloon.html'), /<main id="balloon" class="balloon" role="status">/);
-  assert.match(read('ui/balloon.html'), /translate="no">Ditto-RS</);
+  assert.match(read('ui/balloon.html'), /translate="no">Stash</);
 });
 
 test('another message takes the place of the one there is, with a path after its text', async () => {
   const p = await balloon({ number: 1, text: STARTUP, detail: null, opens_window: true });
   p.clear();
-  const NO_DB = 'Ditto-RS was unable to open its database, waiting until it can be opened. Update the path in Options if needed. Path:';
+  const NO_DB = 'Stash was unable to open its database, waiting until it can be opened. Update the path in Options if needed. Path:';
   await p.emit('balloon-show', { number: 2, text: NO_DB, detail: '/media/disk/history.db', opens_window: false });
   await tick();
   assert.equal(p.$('balloon-message').textContent, `${NO_DB} /media/disk/history.db`);

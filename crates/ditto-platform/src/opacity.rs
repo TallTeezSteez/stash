@@ -1,4 +1,4 @@
-//! How far one of Ditto-RS's own windows can be seen through, all of it together (Ditto:
+//! How far one of Stash's own windows can be seen through, all of it together (Ditto:
 //! `CAlphaBlend`).
 //!
 //! Windows, macOS, and Linux under X11 with a compositor. Wayland has no such thing.

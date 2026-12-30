@@ -444,7 +444,7 @@ test('a backend that does not know the commands does no harm', async () => {
   await page.choose('custom');
   page.field().value = 'com.adobe.pdf';
   await page.add();
-  assert.equal(page.alert().textContent, 'This version of Ditto-RS cannot save other formats.');
+  assert.equal(page.alert().textContent, 'This version of Stash cannot save other formats.');
   assert.deepEqual(page.names(), []);
   // Nor does one that answers something else.
   for (const odd of [7, 'x', {}, [null, 7, {}, { name: 3 }]]) {

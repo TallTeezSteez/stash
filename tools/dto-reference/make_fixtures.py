@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Make the reference files for Ditto-RS's tests of exported clips with Ditto's own code.
+"""Make the reference files for Stash's tests of exported clips with Ditto's own code.
 
 Run as:  python3 make_fixtures.py <harness> <output folder>
 

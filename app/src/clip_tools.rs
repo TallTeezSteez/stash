@@ -84,7 +84,7 @@ fn sweep(older_than: Option<Duration>) {
     }
 }
 
-/// Ditto-RS is closing: the files go, as those that were received do.
+/// Stash is closing: the files go, as those that were received do.
 pub fn on_run_event(event: &RunEvent) {
     if matches!(event, RunEvent::Exit) {
         sweep(None);
@@ -217,7 +217,7 @@ pub fn delete_non_used_from_tray(app: &AppHandle) {
     let sure = app
         .dialog()
         .message(tr.t(DELETE_NON_USED))
-        .title("Ditto-RS")
+        .title("Stash")
         .kind(MessageDialogKind::Warning)
         .buttons(MessageDialogButtons::OkCancelCustom(tr.t("OK").into(), tr.t("Cancel").into()))
         .blocking_show();
@@ -228,7 +228,7 @@ pub fn delete_non_used_from_tray(app: &AppHandle) {
         Ok(deleted) => log::info!("deleted {deleted} clip(s) that were not used"),
         Err(e) => {
             log::error!("could not delete the clips that are not used: {e}");
-            app.dialog().message(e).title("Ditto-RS").kind(MessageDialogKind::Error).show(|_| {});
+            app.dialog().message(e).title("Stash").kind(MessageDialogKind::Error).show(|_| {});
         }
     }
 }

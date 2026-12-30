@@ -225,7 +225,7 @@ mod tests {
         let (store, ids) = store_with(&[ClipContent::from_text(URL)]);
         assert_eq!(file_name(ids[0]), format!("qr-code-{}.png", ids[0]));
 
-        let folder = std::env::temp_dir().join(format!("ditto-rs-qr-test-{}", std::process::id()));
+        let folder = std::env::temp_dir().join(format!("stash-qr-test-{}", std::process::id()));
         std::fs::create_dir_all(&folder).unwrap();
         let path = folder.join(file_name(ids[0]));
         let png = picture_of(&store, ids[0]).unwrap();

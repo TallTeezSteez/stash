@@ -20,19 +20,19 @@ use crate::popup::{self, POPUP};
 use crate::state::state;
 use crate::{balloon, tray};
 
-/// Ditto's "Help" opens its wiki. What says how Ditto-RS is used is its README.
-const HELP_URL: &str = "https://github.com/krynv/ditto-rs#readme";
+/// Ditto's "Help" opens its wiki. What says how Stash is used is its README.
+const HELP_URL: &str = "https://github.com/TallTeezSteez/stash#readme";
 /// Tells the quick-paste window to open clips, or a new one, in its editor ([`ToEdit`]).
 const EVENT_EDIT: &str = "edit-clips";
 /// Ditto: `GetString("StartupMsg")`.
 const STARTUP_MESSAGE: &str = if cfg!(target_os = "macos") {
     // A Mac has no task tray: its icon is in the menu bar.
-    mark("Ditto-RS is running minimised, Ditto-RS can be opened by hot keys or by clicking its icon in the menu bar")
+    mark("Stash is running minimised, Stash can be opened by hot keys or by clicking its icon in the menu bar")
 } else {
-    mark("Ditto-RS is running minimised, Ditto-RS can be opened by hot keys or by clicking the task tray icon")
+    mark("Stash is running minimised, Stash can be opened by hot keys or by clicking the task tray icon")
 };
 /// Ditto: `GetString("StartupNoDbMsg")`, with the path after it.
-const NO_DATABASE: &str = mark("Ditto-RS was unable to open its database, waiting until it can be opened. Update the path in Options if needed. Path:");
+const NO_DATABASE: &str = mark("Stash was unable to open its database, waiting until it can be opened. Update the path in Options if needed. Path:");
 /// How long a database that cannot be opened is waited for before that is said (Ditto: `TIMER_ERROR_MSG`).
 const NO_DATABASE_AFTER: Duration = Duration::from_secs(180);
 
@@ -85,7 +85,7 @@ pub fn init(app: &AppHandle) {
     }
 }
 
-/// "Ditto-RS is running minimised…", once, while "Show Startup Message" is on.
+/// "Stash is running minimised…", once, while "Show Startup Message" is on.
 fn startup_message(app: &AppHandle) {
     if app.state::<Shell>().held.swap(false, Ordering::SeqCst) && state(app).settings().shell.show_startup_message {
         balloon::show(app, STARTUP_MESSAGE, None, true);

@@ -474,7 +474,7 @@ mod history {
 
     /// Which clip each buffer holds (Ditto: `CopyBuffers(lID, lClipID, lCopyBuffer)`). A row
     /// goes when its clip goes, so a buffer never points at a clip that has been deleted or
-    /// auto-deleted. Created by `Store::open`; older versions of Ditto-RS do not look at it.
+    /// auto-deleted. Created by `Store::open`; older versions of Stash do not look at it.
     pub(crate) const TABLE: &str = "
 CREATE TABLE IF NOT EXISTS copy_buffers (
     buffer  INTEGER PRIMARY KEY,

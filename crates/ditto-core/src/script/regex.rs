@@ -186,7 +186,7 @@ fn escape(chars: &[char], at: usize, in_class: bool, unicode: bool, out: &mut St
             code_point(*letter as u32 % 32, out)?;
             used = 2;
         }
-        '1'..='9' => return Err(format!("back-references such as \\{c} are not supported in Ditto-RS")),
+        '1'..='9' => return Err(format!("back-references such as \\{c} are not supported in Stash")),
         c if c.is_ascii_alphabetic() => return Err(format!("\\{c} is not an escape that ECMAScript regular expressions have")),
         other => literal(other, out),
     }
@@ -269,7 +269,7 @@ fn class(chars: &[char], at: usize, unicode: bool, out: &mut String) -> Result<u
                     i += end + 4;
                     is_char = false;
                 }
-                Some('.' | '=') => return Err("collating elements ([. .] and [= =]) are not supported in Ditto-RS".into()),
+                Some('.' | '=') => return Err("collating elements ([. .] and [= =]) are not supported in Stash".into()),
                 _ => {
                     out.push_str(r"\[");
                     i += 1;
@@ -316,7 +316,7 @@ pub(crate) fn translate(pattern: &str, unicode: bool) -> Result<String, String> 
                     out.push_str("(?:");
                     i += 3;
                 }
-                Some('=' | '!') => return Err("look-ahead ((?= and (?!) is not supported in Ditto-RS".into()),
+                Some('=' | '!') => return Err("look-ahead ((?= and (?!) is not supported in Stash".into()),
                 _ => return Err("( cannot be followed by ? here (only (?: is known)".into()),
             },
             '{' => match repetition(&chars, i) {

@@ -226,7 +226,7 @@ pub enum ErrorKind {
     Runtime,
     /// The script was stopped because it ran too long, too deep or used too much memory.
     Limit,
-    /// A fault in Ditto-RS itself.
+    /// A fault in Stash itself.
     Internal,
 }
 
@@ -277,7 +277,7 @@ pub enum Verdict {
     /// It returned `true`: the copy is not saved, the paste does not happen.
     Cancel,
     /// It ran to its end without `true` or `false`. Ditto notes an error and carries on
-    /// with the clip as the script left it; so does Ditto-RS.
+    /// with the clip as the script left it; so does Stash.
     NotBoolean {
         /// What the script ended with instead.
         found: String,
@@ -326,7 +326,7 @@ fn on_script_thread<T: Send>(job: impl FnOnce() -> T + Send) -> Result<T, Script
     std::thread::scope(|scope| {
         let thread = std::thread::Builder::new().name("script".into()).stack_size(STACK_BYTES).spawn_scoped(scope, job);
         match thread {
-            Ok(thread) => thread.join().map_err(|_| ScriptError::internal("The script engine stopped unexpectedly. That is a fault in Ditto-RS, not in the script")),
+            Ok(thread) => thread.join().map_err(|_| ScriptError::internal("The script engine stopped unexpectedly. That is a fault in Stash, not in the script")),
             Err(e) => Err(ScriptError::internal(format!("The script could not be started: {e}"))),
         }
     })

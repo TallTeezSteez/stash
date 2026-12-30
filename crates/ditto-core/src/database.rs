@@ -272,7 +272,7 @@ fn message(text: &'static str, path: &Path, error: impl std::fmt::Display) -> Er
 }
 
 const CANNOT_WRITE: &str = mark("{path} could not be written: {error}");
-const NO_HISTORY: &str = mark("{path} is not a database of Ditto-RS.");
+const NO_HISTORY: &str = mark("{path} is not a database of Stash.");
 const NOT_FREE: &str = mark("There is something at {path} already.");
 const NOT_THE_SAME: &str = mark("What was written to {path} is not what was to be written. Nothing has been changed.");
 
@@ -428,7 +428,7 @@ fn same_contents(a: impl Read, b: impl Read) -> io::Result<bool> {
 
 const NO_BACKUP: &str = mark("{path} is not a backup of a database.");
 const CANNOT_READ: &str = mark("{path} could not be read: {error}");
-const NEWER: &str = mark("{path} was made by a newer version of Ditto-RS.");
+const NEWER: &str = mark("{path} was made by a newer version of Stash.");
 
 /// The database that is in a backup, under a name of its own in the folder of `near`. One that is
 /// not packed is read by SQLite, with what may still be in its log.
@@ -721,7 +721,7 @@ mod tests {
         let path = dir.path().join("notes.db");
         Connection::open(&path).unwrap().execute_batch("CREATE TABLE notes(x); INSERT INTO notes VALUES('mine')").unwrap();
         let before = fs::read(&path).unwrap();
-        assert!(Store::open_chosen(&path).err().unwrap().to_string().ends_with("is not a database of Ditto-RS."));
+        assert!(Store::open_chosen(&path).err().unwrap().to_string().ends_with("is not a database of Stash."));
         // Nor is a history begun in a file that has come to be empty.
         let empty = dir.path().join("empty.db");
         fs::write(&empty, "").unwrap();

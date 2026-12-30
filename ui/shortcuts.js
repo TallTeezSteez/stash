@@ -492,7 +492,7 @@
     };
     const s = settings || {};
     const more = s.hotkeys_more || {};
-    for (const keys of [s.hotkey_activate, more.activate_2, more.activate_3]) add(keys, t('Open Ditto-RS'));
+    for (const keys of [s.hotkey_activate, more.activate_2, more.activate_3]) add(keys, t('Open Stash'));
     add(more.save_clipboard, t('Save Current Clipboard'));
     add(more.copy_and_save_clipboard, t('Copy And Save Current Clipboard'));
     const buffers = s.copy_buffers && Array.isArray(s.copy_buffers.buffers) ? s.copy_buffers.buffers : [];

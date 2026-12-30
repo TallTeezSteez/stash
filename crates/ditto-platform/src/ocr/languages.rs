@@ -183,7 +183,7 @@ mod tests {
             ("Мобільний квиток\nМобильный билет", "Мобільний квиток"),
             ("Това е билет\nЭто билет", "Това е билет\nЭто билет"),
             // Other words and numbers in the same line.
-            ("Это Ditto-RS 0.3.3\nhttps://example.com", "Ditto-RS 0.3.3\nhttps://example.com"),
+            ("Это Stash 0.3.3\nhttps://example.com", "Stash 0.3.3\nhttps://example.com"),
             ("Поезд 42, ещё 10:30!", "42, 10:30!"),
         ] {
             assert_eq!(keep(text), kept, "{text}");

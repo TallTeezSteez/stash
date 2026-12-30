@@ -150,7 +150,7 @@ fn read_on(system: System, source: &mut dyn FormatSource, list: &CustomFormats, 
     let mut content = match read_rest()? {
         ReadOutcome::Content(content) => content,
         ReadOutcome::Empty => ClipContent::new(),
-        // Ditto-RS's own copy, a secret or one that is too large: nothing more is read of it.
+        // Stash's own copy, a secret or one that is too large: nothing more is read of it.
         other => return Ok(Copied::plain(other)),
     };
     let alone = content.is_empty();

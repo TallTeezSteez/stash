@@ -177,7 +177,7 @@
   function page(ctx) {
     const { draft, changed, check, text, number, section, header } = ctx;
     if (!draft.network) {
-      return [header(t('Friends'), null), section(null, el('p', 'hint', t('This version of Ditto-RS cannot send clips to other computers.')))];
+      return [header(t('Friends'), null), section(null, el('p', 'hint', t('This version of Stash cannot send clips to other computers.')))];
     }
     const net = () => draft.network;
 
@@ -217,7 +217,7 @@
       status.textContent = s.status;
       status.classList.toggle('problem', !!s.problem);
       counts.hidden = !(s.clips_sent || s.clips_received);
-      counts.textContent = t('Since Ditto-RS started: {sent} sent, {received} received.', { sent: s.clips_sent, received: s.clips_received });
+      counts.textContent = t('Since Stash started: {sent} sent, {received} received.', { sent: s.clips_sent, received: s.clips_received });
     };
     refreshStatus = () => {
       if (status.isConnected) refresh();

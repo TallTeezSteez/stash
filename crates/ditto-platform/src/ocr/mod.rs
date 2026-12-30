@@ -1,5 +1,5 @@
 //! Text recognition (OCR) for image clips, so an image can be found by the words in it.
-//! Ditto has no equivalent; this is a Ditto-RS extension. Everything runs on this computer.
+//! Ditto has no equivalent; this is a Stash extension. Everything runs on this computer.
 //!
 //! | Platform  | Engine                                                                |
 //! |-----------|-----------------------------------------------------------------------|

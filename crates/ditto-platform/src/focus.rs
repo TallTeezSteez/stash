@@ -1,7 +1,7 @@
 //! Remember which window had focus before the popup opened and give it focus back before
 //! pasting (Ditto: `ExternalWindowTracker`), plus the name of the app that made a copy.
 
-/// A window (or, on macOS, an application) outside Ditto-RS.
+/// A window (or, on macOS, an application) outside Stash.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct ForeignWindow {
     /// HWND on Windows, X11 window id on Linux, pid on macOS.

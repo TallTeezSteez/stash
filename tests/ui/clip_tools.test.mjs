@@ -501,6 +501,6 @@ test('the page loads it before the script that uses it, and the demo answers its
   const page = read('ui/index.html');
   assert.ok(page.indexOf('src="import_export.js"') < page.indexOf('src="clip_tools.js"') && page.indexOf('src="clip_tools.js"') < page.indexOf('src="popup.js"'));
   assert.ok(page.includes('href="clip_tools.css"'));
-  const demo = read('site/demo/mock.js');
+  const demo = read('tools/preview/mock.js');
   for (const [, command] of read('ui/clip_tools.js').matchAll(/(?:invoke|call)\('([a-z_]+)'/g)) assert.ok(demo.includes(` ${command}: `), command);
 });

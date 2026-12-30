@@ -1,6 +1,6 @@
 [package]
 name = "ditto-core"
-description = "Platform-independent core of Ditto-RS: clip model, SQLite history, search, special-paste transforms, settings and Ditto database import"
+description = "Platform-independent core of Stash: clip model, SQLite history, search, special-paste transforms, settings and Ditto database import"
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true

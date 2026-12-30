@@ -8,7 +8,7 @@
 //! CF_HDROP". Here both are one format of their own, [`FORMAT`], and such a clip has no file list
 //! of the usual kind ([`formats::FILES`](crate::formats::FILES)). So nothing that handles copied
 //! files can take paths named by another computer for files of this one: they are never put on
-//! the clipboard as they are, never handed to another computer, and an older Ditto-RS that opens
+//! the clipboard as they are, never handed to another computer, and an older Stash that opens
 //! the same history shows the clip and has nothing to paste of it.
 
 use std::net::Ipv4Addr;

@@ -288,7 +288,7 @@ fn running(app: &AppHandle) -> Option<Arc<Job>> {
     app.try_state::<Transfers>().and_then(|transfers| lock(&transfers.running).clone())
 }
 
-/// Ditto-RS is closing: the fetch ends and received files go, as in Ditto (`ExitInstance`).
+/// Stash is closing: the fetch ends and received files go, as in Ditto (`ExitInstance`).
 pub fn on_run_event(app: &AppHandle, event: &RunEvent) {
     if !matches!(event, RunEvent::Exit) {
         return;
@@ -305,7 +305,7 @@ fn begin(app: &AppHandle) -> Result<Arc<Job>, String> {
     if let Some(refusal) = network::node(app)?.fetch_refusal() {
         return Err(refusal);
     }
-    let Some(transfers) = app.try_state::<Transfers>() else { return Err(tr.t("Ditto-RS is closing.").into()) };
+    let Some(transfers) = app.try_state::<Transfers>() else { return Err(tr.t("Stash is closing.").into()) };
     let handle = app.clone();
     let job = Arc::new(Job::new(move |view| {
         let _ = handle.emit(EVENT_VIEW, view);
@@ -490,7 +490,7 @@ fn show_window(app: &AppHandle, job: &Arc<Job>) {
     let ((width, height), (min_width, min_height)) = popup::scaled_size(SIZE, MIN, zoom, screen);
     // On top, as Ditto's is, but the keyboard stays where the user is typing.
     let built = crate::web_view::window(app, WINDOW, WebviewUrl::App("transfer.html".into()))
-        .title("Ditto-RS")
+        .title("Stash")
         .inner_size(width, height)
         .min_inner_size(min_width, min_height)
         .maximizable(false)

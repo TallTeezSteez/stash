@@ -46,7 +46,7 @@ pub struct LastRun {
     pub report: RunReport,
 }
 
-/// The last run of every script that has run since Ditto-RS started, by the script's identity.
+/// The last run of every script that has run since Stash started, by the script's identity.
 #[derive(Default)]
 pub struct ScriptState {
     last: Mutex<HashMap<String, LastRun>>,

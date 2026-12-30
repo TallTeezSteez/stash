@@ -40,7 +40,7 @@ test('the programs and the delays have the names Ditto has for them', () => {
     ['Update description on clip edit', 'viewer.update_description'],
   ]);
   // What happens without a program: a picture is never edited here.
-  assert.deepEqual(['Text', 'RTF', 'Image'].map((kind) => o.field(`${kind} editor path`).querySelector('input').placeholder), ['None: edit in Ditto-RS', 'None: edit in Ditto-RS', "None: the system's program"]);
+  assert.deepEqual(['Text', 'RTF', 'Image'].map((kind) => o.field(`${kind} editor path`).querySelector('input').placeholder), ['None: edit in Stash', 'None: edit in Stash', "None: the system's program"]);
   assert.deepEqual([o.field('Clip edit save delay after load').querySelector('input').max, o.field('Clip edit save delay after load').querySelector('input').suffix], [3600, 'seconds']);
 });
 

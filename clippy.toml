@@ -1,0 +1,2 @@
+# Style advice as it was for the Rust that this code was written for.
+msrv = "1.85"

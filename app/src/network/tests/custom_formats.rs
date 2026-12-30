@@ -41,7 +41,7 @@ fn every_copy_is_sent_with_its_custom_formats() {
 #[test]
 fn a_custom_format_put_on_the_clipboard_for_a_friend_is_not_sent_on() {
     // Two computers that send each other everything and put it on their clipboards. Should the
-    // mark on what Ditto-RS writes get lost, the copy comes back and must not be passed on.
+    // mark on what Stash writes get lost, the copy comes back and must not be passed on.
     let left = Computer::with("left", tuning(), |net| net.put_on_clipboard = "*".into());
     let right = Computer::with("right", tuning(), |net| {
         net.put_on_clipboard = "*".into();
@@ -91,7 +91,7 @@ fn here_limit() -> usize {
 #[test]
 #[ignore = "needs the harness built by tools/net-reference/build.sh"]
 fn custom_clips_cross_between_this_app_and_dittos_own_socket_code() {
-    let harness = std::env::var_os("DITTO_RS_NET_REFERENCE_HARNESS").expect("set DITTO_RS_NET_REFERENCE_HARNESS to the harness built by tools/net-reference/build.sh");
+    let harness = std::env::var_os("STASH_NET_REFERENCE_HARNESS").expect("set STASH_NET_REFERENCE_HARNESS to the harness built by tools/net-reference/build.sh");
     let fixtures = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../crates/ditto-core/tests/fixtures/net");
     let hex = |bytes: &[u8]| bytes.iter().map(|b| format!("{b:02x}")).collect::<String>();
     let real = Tuning { key_rounds: crypto::STD_KEY_ROUNDS, ..tuning() };

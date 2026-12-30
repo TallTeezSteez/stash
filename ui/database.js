@@ -123,7 +123,7 @@
     switch (look.found) {
       case 'history': return { path, how: 'open' };
       case 'dittos': throw new Error(t('This is a database of Ditto. “Import Ditto Database…” brings its clips over.'));
-      case 'newer': throw new Error(t('{path} was made by a newer version of Ditto-RS.', { path: inText(look.path) }));
+      case 'newer': throw new Error(t('{path} was made by a newer version of Stash.', { path: inText(look.path) }));
       case 'invalid': throw new Error(t('Invalid Database'));
       default: {
         const how = await ask(`${t('The database {path} does not exist.', { path: inText(look.path) })} ${t('Create a new database?')}`, [
@@ -162,7 +162,7 @@
     if (info.database_problem) {
       const note = el('div', 'database-problem');
       note.setAttribute('role', 'alert');
-      note.append(el('p', null, `${t('Ditto-RS was unable to open its database, waiting until it can be opened. Update the path in Options if needed. Path:')} ${inText(info.db_path)}`), el('p', 'hint', info.database_problem));
+      note.append(el('p', null, `${t('Stash was unable to open its database, waiting until it can be opened. Update the path in Options if needed. Path:')} ${inText(info.db_path)}`), el('p', 'hint', info.database_problem));
       const open = el('button', 'btn', t('Open Database'));
       open.addEventListener('click', async () => {
         open.disabled = true;

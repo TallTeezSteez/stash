@@ -1,4 +1,4 @@
-"""List the text Ditto-RS shows to people: the source strings of its translations.
+"""List the text Stash shows to people: the source strings of its translations.
 
 The interface is written in British English, and those strings are the keys of the catalogues in
 ui/lang/. This tool finds them in ui/*.js, ui/*.html and the Rust sources and writes the list that
@@ -1219,7 +1219,7 @@ def as_document(strings, mode):
     for text in sorted(strings, key=lambda s: (s.lower(), s)):
         listing[text] = sorted(set(place.rsplit(":", 1)[0] for place in strings[text]))
     return {
-        "about": "The text Ditto-RS shows to people, as tools/i18n_extract.py finds it in the sources. "
+        "about": "The text Stash shows to people, as tools/i18n_extract.py finds it in the sources. "
                  "These are the keys of the catalogues in ui/lang/. Do not edit by hand: run the tool.",
         "mode": mode,
         "strings": listing,
@@ -1238,7 +1238,7 @@ def document_text(document):
 
 
 def main(argv=None):
-    parser = argparse.ArgumentParser(description="List the text Ditto-RS shows to people (the source strings of its translations).")
+    parser = argparse.ArgumentParser(description="List the text Stash shows to people (the source strings of its translations).")
     parser.add_argument("--root", default=os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."), help="the repository (default: the one this tool is in)")
     parser.add_argument("--mode", choices=["calls", "literals"], help=f"how the sources are read (default: as the list on disk was made, or {DEFAULT_MODE})")
     parser.add_argument("--out", help=f"where to write the list (default: {STRINGS_FILE} in the repository)")

@@ -11,7 +11,7 @@
 //       Listen on a free port of 127.0.0.1, print "listening <port>", take one connection the
 //       way a Ditto server does and print what it keeps (the lines of session-recv).
 //
-// Both commands stay on 127.0.0.1: they are for checking Ditto-RS on the same computer.
+// Both commands stay on 127.0.0.1: they are for checking Stash on the same computer.
 #include <signal.h>
 #include "harness.h"
 #include <files_shim.h>    // what Ditto's source files get from stdafx.h and the application's headers

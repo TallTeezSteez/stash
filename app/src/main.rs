@@ -55,7 +55,7 @@ fn main() {
     let args: Vec<String> = std::env::args_os().skip(1).map(|arg| arg.to_string_lossy().into_owned()).collect();
     let paths = Paths::resolve();
     match cli::parse(&args) {
-        // Always start through Tauri: if Ditto-RS is already running, the single-instance
+        // Always start through Tauri: if Stash is already running, the single-instance
         // plugin forwards these flags to it and this process exits. As Ditto, a start opens no
         // window (the start-up message says where it is): only --show does.
         Ok(Command::Gui { show, options, background: _, quit, zoom, switch }) => run_gui(paths, show, options, quit, zoom, switch),
@@ -290,7 +290,7 @@ fn run_gui(paths: Paths, show_on_start: bool, open_options: bool, quit: bool, zo
         })
         .on_window_event(popup::on_window_event)
         .build(tauri::generate_context!())
-        .expect("error while building the Ditto-RS application")
+        .expect("error while building the Stash application")
         .run(|app, event| {
             remote_files::on_run_event(app, &event);
             clip_tools::on_run_event(&event);

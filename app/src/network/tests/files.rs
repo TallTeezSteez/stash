@@ -986,7 +986,7 @@ fn received_files_are_kept_for_an_hour_and_the_last_ones_for_longer() {
     receiver.node.new_fetch();
     receiver.node.sweep_received(Some(Duration::ZERO));
     assert!(!Path::new(&last).exists());
-    // When Ditto-RS ends, or starts, all of them.
+    // When Stash ends, or starts, all of them.
     let one_more = receiver.fetch(&remote).unwrap().files.remove(0);
     receiver.node.sweep_received(None);
     assert!(!Path::new(&one_more).exists());
@@ -1022,7 +1022,7 @@ fn files_got(said: &str) -> Vec<(String, String, u64)> {
 }
 
 /// For `tools/net-reference/check.sh`: files are copied in both directions over 127.0.0.1 between
-/// this app and Ditto's own file code. The harness named by `DITTO_RS_NET_REFERENCE_HARNESS` is
+/// this app and Ditto's own file code. The harness named by `STASH_NET_REFERENCE_HARNESS` is
 /// built from Ditto's `FileSend.cpp`, `FileRecieve.cpp`, `Md5.cpp` and socket classes as they
 /// are; what `Client.cpp` and `Server.cpp` do around those is written out in
 /// `tools/net-reference/harness_files.cpp`.
@@ -1030,7 +1030,7 @@ fn files_got(said: &str) -> Vec<(String, String, u64)> {
 #[ignore = "needs the harness built by tools/net-reference/build.sh"]
 fn files_cross_between_this_app_and_dittos_own_file_code() {
     use std::process::{Command, Stdio};
-    let harness = std::env::var_os("DITTO_RS_NET_REFERENCE_HARNESS").expect("set DITTO_RS_NET_REFERENCE_HARNESS to the harness built by tools/net-reference/build.sh");
+    let harness = std::env::var_os("STASH_NET_REFERENCE_HARNESS").expect("set STASH_NET_REFERENCE_HARNESS to the harness built by tools/net-reference/build.sh");
     let real = Tuning { key_rounds: crypto::STD_KEY_ROUNDS, ..tuning() };
     let hash = |bytes: &[u8]| Sha256::digest(bytes).iter().map(|b| format!("{b:02x}")).collect::<String>();
     let seconds = |path: &str| std::fs::metadata(path).unwrap().modified().unwrap().duration_since(std::time::UNIX_EPOCH).unwrap().as_secs();

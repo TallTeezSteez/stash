@@ -1,4 +1,4 @@
-//! OS integration for Ditto-RS.
+//! OS integration for Stash.
 //!
 //! Ditto is built directly on Win32: `AddClipboardFormatListener`/`SetClipboardViewer` to
 //! watch the clipboard, `GetForegroundWindow`/`SetForegroundWindow` (+ `AttachThreadInput`)

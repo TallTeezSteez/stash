@@ -147,7 +147,7 @@ fn open(app: &AppHandle, id: Option<i64>, content: Option<&ClipContent>, kind: f
 /// What is to be done with the clips that were to be edited.
 #[derive(Debug, Default, PartialEq, Eq, Serialize)]
 pub struct Editing {
-    /// They are for the editor of Ditto-RS.
+    /// They are for the editor of Stash.
     pub(crate) own: Vec<i64>,
     /// How many are open in another program.
     opened: usize,

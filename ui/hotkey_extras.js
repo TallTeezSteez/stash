@@ -251,7 +251,7 @@
     complete(saved);
     complete(draft);
     return {
-      activate: [hotkey('hotkeys_more.activate_2', t('Open Ditto-RS')), hotkey('hotkeys_more.activate_3', t('Open Ditto-RS'))],
+      activate: [hotkey('hotkeys_more.activate_2', t('Open Stash')), hotkey('hotkeys_more.activate_3', t('Open Stash'))],
       save: [
         hotkey('hotkeys_more.save_clipboard', t('Save Current Clipboard')),
         hotkey('hotkeys_more.copy_and_save_clipboard', t('Copy And Save Current Clipboard')),

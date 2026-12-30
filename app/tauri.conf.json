@@ -1,8 +1,8 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
-  "productName": "Ditto-RS",
-  "version": "0.7.0",
-  "identifier": "org.dittors.clipboard",
+  "productName": "Stash",
+  "version": "1.0.0",
+  "identifier": "io.github.tallteezsteez.stash",
   "build": {
     "frontendDist": "../ui"
   },
@@ -29,8 +29,8 @@
     "macOS": {
       "minimumSystemVersion": "10.15"
     },
-    "publisher": "Ditto-RS contributors",
-    "homepage": "https://github.com/krynv/ditto-rs",
-    "copyright": "GPL-3.0-or-later. A re-creation of Ditto by Scott Brogden and contributors."
+    "publisher": "Stash contributors",
+    "homepage": "https://github.com/TallTeezSteez/stash",
+    "copyright": "GPL-3.0-or-later. Based on Ditto-RS by its contributors, a re-creation of Ditto by Scott Brogden and contributors."
   }
 }

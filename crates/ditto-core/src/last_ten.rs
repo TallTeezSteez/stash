@@ -17,7 +17,7 @@ pub struct LastTenSettings {
 /// once it has been hidden. Ditto keeps one (`theApp.m_GroupID`). When it hides the window it
 /// takes that back to the top level ("Revert to top level group on close") or to the group the
 /// window was in before a group's hot key or the program in front opened another for the moment
-/// (`CQPasteWnd::HideQPasteWindow`). Ditto-RS does that when the window opens next, so its page says
+/// (`CQPasteWnd::HideQPasteWindow`). Stash does that when the window opens next, so its page says
 /// both.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default, Serialize, Deserialize)]
 pub struct WindowGroup {

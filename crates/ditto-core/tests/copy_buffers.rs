@@ -2,7 +2,7 @@
 //! active app and the clock faked.
 //!
 //! The capture loop of the app is played here by [`World::capture`]: what an app copies is saved
-//! like any other copy, and what Ditto-RS wrote itself, or what an app marked as private, is not.
+//! like any other copy, and what Stash wrote itself, or what an app marked as private, is not.
 //! Time is simulated: an app takes a moment to copy, and the capture loop looks at a changed
 //! clipboard a little later still, as the real one does.
 #![cfg(feature = "store")]
@@ -24,7 +24,7 @@ struct World {
     options: CopyBufferSettings,
     now: u64,
     clipboard: SavedClipboard,
-    /// What is on the clipboard was put there by Ditto-RS (the marker the capture loop checks).
+    /// What is on the clipboard was put there by Stash (the marker the capture loop checks).
     own_write: bool,
     /// When the clipboard last changed, if the capture loop has not looked since.
     changed_at: Option<u64>,

@@ -1,17 +1,17 @@
-"""Turn Ditto's language files into the translation catalogues of Ditto-RS (ui/lang/<code>.json).
+"""Turn Ditto's language files into the translation catalogues of Stash (ui/lang/<code>.json).
 
 Ditto ships its translations as Language/<Name>.xml: sections of
 <Item English_Text="..." ID="...">translation</Item>. This tool carries a translation over only
-when its English text is a string the Ditto-RS interface really uses (the list written by
+when its English text is a string the Stash interface really uses (the list written by
 tools/i18n_extract.py), after setting aside what differs for technical reasons:
 
   - the & marks of menu accelerators, and a tab followed by a shortcut ("New Group<tab>Ctrl-F7");
-  - a trailing "..." or ":" (ours is put back: Ditto-RS writes "…");
-  - American against British spelling (Ditto says "Capitalize Case", Ditto-RS "Capitalise Case");
+  - a trailing "..." or ":" (ours is put back: Stash writes "…");
+  - American against British spelling (Ditto says "Capitalize Case", Stash "Capitalise Case");
   - capital letters ("Never Auto Delete" on a menu, "Never auto delete" beside a tick box).
 
 Nothing is translated here and nothing is guessed. What Ditto's translators did not translate comes
-from tools/i18n/machine/<code>.json, where Ditto-RS keeps what was translated by machine: it goes
+from tools/i18n/machine/<code>.json, where Stash keeps what was translated by machine: it goes
 into the catalogue under "machine", apart from what people wrote, and never in place of it. A
 string that is in neither is shown in English.
 
@@ -94,7 +94,7 @@ SECTION_ORDER = [
     "Ditto_Options_Friends", "Ditto_Options_Friends_Detail", "Ditto_Options_Supported_Types_Add", "Ditto_Options_Quick_Paste_Keyboard",
 ]
 
-# British spellings of Ditto-RS against the American ones of Ditto. Whole words only, and only
+# British spellings of Stash against the American ones of Ditto. Whole words only, and only
 # the words listed: no rule is applied ("advise" must not become "advize").
 BRITISH_TO_AMERICAN = {
     "analyse": "analyze", "authorise": "authorize", "behaviour": "behavior", "cancelled": "canceled", "cancelling": "canceling",
@@ -654,7 +654,7 @@ def index_text(catalogues, total):
             "translators": info["translators"], "translated": len(catalogue["strings"]), "machine": len(catalogue.get("machine", {})),
         })
     languages.sort(key=lambda entry: entry["english_name"])
-    lines = ["{", '  "about": "The languages of Ditto-RS, with how many of its strings each one translates. Written by tools/i18n_convert.py: do not edit by hand.",',
+    lines = ["{", '  "about": "The languages of Stash, with how many of its strings each one translates. Written by tools/i18n_convert.py: do not edit by hand.",',
              f'  "strings": {total},', '  "languages": [']
     lines += [f"    {json.dumps(entry, ensure_ascii=False)}{',' if k + 1 < len(languages) else ''}" for k, entry in enumerate(languages)]
     lines += ["  ]", "}"]
@@ -757,7 +757,7 @@ def main(argv=None):
     parser.add_argument("folder", nargs="?", help="the folder with Ditto's language files (Debug/Language in its source)")
     parser.add_argument("--prune", action="store_true", help="without Ditto's files: only take out of the catalogues what the interface no longer uses")
     parser.add_argument("--ditto-version", default=DITTO_VERSION, help=f"the Ditto release the files are from (default: {DITTO_VERSION})")
-    parser.add_argument("--root", default=os.path.join(here, ".."), help="the Ditto-RS repository (default: the one this tool is in)")
+    parser.add_argument("--root", default=os.path.join(here, ".."), help="the Stash repository (default: the one this tool is in)")
     parser.add_argument("--strings", help=f"the list of our strings (default: {STRINGS_FILE})")
     parser.add_argument("--review", help=f"a reader's decisions about single strings (default: {REVIEW_FILE})")
     parser.add_argument("--machine", help=f"what was translated by machine (default: {MACHINE_FOLDER})")

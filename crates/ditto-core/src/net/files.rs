@@ -10,7 +10,7 @@
 //!
 //! The bytes of a file travel as they are, unencrypted, in pieces of 64 KiB; only the records
 //! around them are encrypted. That is how Ditto does it, and how it is done with Ditto. Two
-//! Ditto-RS notice each other by a mark in a member of the record Ditto does not use
+//! Stash notice each other by a mark in a member of the record Ditto does not use
 //! ([`ENCRYPTED`]) and then encrypt the files as well, in pieces of 1 MiB that are each a message
 //! like every other ([`super::crypto`]).
 //!
@@ -36,7 +36,7 @@ const CHUNK: usize = 65_536;
 /// ends then disagree about where the file ends; here such a file is not sent.
 pub const MAX_FILE_BYTES: u64 = u32::MAX as u64;
 
-/// The mark of a Ditto-RS that can send and receive files encrypted, at the beginning of
+/// The mark of a Stash that can send and receive files encrypted, at the beginning of
 /// `m_cExtra`: in the `REQUEST_FILES` of the one that asks, and in the `DATA_START` of each file
 /// that is then sent that way. Ditto leaves the member zero and does not look at it.
 pub const ENCRYPTED: &[u8] = b"RS-enc1";
