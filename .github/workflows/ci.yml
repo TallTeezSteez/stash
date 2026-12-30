@@ -26,9 +26,9 @@ jobs:
         run: cargo clippy --workspace --all-targets -- -D warnings
       - name: Build
         run: cargo build -p stash --release --features tauri/custom-protocol
-      - name: Start it, copy something, and take a picture
+      - name: Use it, copying, searching and pasting
         shell: pwsh
-        run: tests/windows/start.ps1 -Exe target/release/stash.exe -Out shots
+        run: tests/windows/start.ps1 -Exe target/release/stash.exe -Out shots -PrintPictures
       - uses: actions/upload-artifact@v7
         if: always()
         with:
